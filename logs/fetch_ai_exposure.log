@@ -1,0 +1,19 @@
+[00:37:00] start select top stocks
+[00:37:01] top 300 stocks by 2021-12-31 float mcap; first: ['贵州茅台', '宁德时代', '五 粮 液', '中国石油', '美的集团']
+[00:37:01] todo: 300 (cached ok: 0)
+[00:38:03] progress 20/300 ok=20 elapsed=63s
+[00:39:24] progress 40/300 ok=40 elapsed=143s
+[00:40:39] progress 60/300 ok=60 elapsed=218s
+[00:41:45] progress 80/300 ok=80 elapsed=284s
+[00:43:05] progress 100/300 ok=100 elapsed=364s
+[00:44:12] progress 120/300 ok=120 elapsed=432s
+[00:45:16] progress 140/300 ok=140 elapsed=495s
+[00:46:28] progress 160/300 ok=160 elapsed=567s
+[00:47:43] progress 180/300 ok=180 elapsed=643s
+[00:48:46] progress 200/300 ok=199 elapsed=705s
+[00:49:51] progress 220/300 ok=218 elapsed=770s
+[00:50:53] progress 240/300 ok=238 elapsed=832s
+[00:52:08] progress 260/300 ok=257 elapsed=908s
+[00:53:08] progress 280/300 ok=277 elapsed=967s
+[00:54:24] progress 300/300 ok=297 elapsed=1043s
+[00:54:24] done total=300 ok=297

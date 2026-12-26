@@ -1,0 +1,14 @@
+[00:28:48] start build stock list
+[00:28:55] stock list: 3678 stocks (listed before 20210901, non-ST, non-financial)
+[00:29:35] start build stock list
+[00:29:40] stock list: 3678 stocks (listed before 20210901, non-ST, non-financial)
+[00:30:18] fetched 500/3678 ok=500 fail=0 elapsed=38s
+[00:31:03] fetched 1000/3678 ok=1000 fail=0 elapsed=83s
+[00:32:03] fetched 1500/3678 ok=1500 fail=0 elapsed=143s
+[00:32:50] fetched 2000/3678 ok=2000 fail=0 elapsed=189s
+[00:33:25] fetched 2500/3678 ok=2500 fail=0 elapsed=225s
+[00:34:31] fetched 3000/3678 ok=3000 fail=0 elapsed=290s
+[00:35:06] fetched 3500/3678 ok=3500 fail=0 elapsed=326s
+[00:35:31] saved stock_daily.csv.gz rows=1472796 stocks=3678
+[00:35:31] saved index_000300.csv rows=409
+[00:35:31] done

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生成式 AI 冲击与企业价值——基于 GPT-4 发布的准自然实验</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#555;--line:#cfc8b8;--accent:#8a2f2f;}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0e8;color:var(--ink);
+  font-family:"Songti SC","Noto Serif SC","SimSun",Georgia,serif;line-height:1.85;font-size:15.5px;}
+.page{max-width:860px;margin:28px auto;background:#fffdf8;padding:56px 64px 72px;
+  box-shadow:0 2px 18px rgba(0,0,0,.08);border-top:4px solid var(--accent);}
+h1{font-size:26px;text-align:center;line-height:1.4;margin:0 0 22px;letter-spacing:.02em;}
+h2{font-size:19px;margin:32px 0 12px;border-left:4px solid var(--accent);padding-left:10px;}
+h3{font-size:16.5px;margin:22px 0 8px;}
+p{margin:0 0 12px;text-align:justify;text-indent:2em;}
+p:has(> strong:first-child){text-indent:0;}
+strong{font-weight:700;}
+em{font-style:italic;}
+blockquote{margin:0 0 18px;padding:14px 18px;background:#f7f3e8;border-left:3px solid var(--line);}
+blockquote p{text-indent:0;margin:0 0 6px;}
+table{border-collapse:collapse;width:100%;margin:10px 0 20px;font-size:14px;}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;}
+thead th{background:#f7f3e8;font-weight:700;text-align:left;border-top:1.5px solid var(--ink);}
+tbody tr:last-child td{border-bottom:1.5px solid var(--ink);}
+td:not(:first-child),th:not(:first-child){text-align:center;}
+img{display:block;max-width:100%;margin:14px auto 6px;}
+img + p{text-align:center;text-indent:0;color:var(--muted);font-size:13.5px;}
+.formula{text-align:center;margin:12px 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15.5px;}
+.math{font-family:Georgia,"Times New Roman",serif;font-style:italic;}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0;}
+ol,ul{padding-left:1.6em;}
+li{margin-bottom:5px;}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:0}}
+@media (max-width:700px){.page{padding:28px 18px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>生成式 AI 冲击与企业价值——基于 GPT-4 发布的准自然实验</h1>
+<p><strong>摘要</strong>：本文以 2023 年 3 月 15 日 GPT-4 发布为外生冲击，利用 2021 年年报文本构造 A 股上市公司 AI 暴露度指标，采用事件研究法考察生成式 AI 冲击的横截面定价效应。在控制公司特征与行业固定效应后，AI 暴露度每提高一个标准差，[-5,5] 窗口累计异常收益提高约 2.15 个百分点，高暴露组 CAR 较低暴露组高 3.41 个百分点；该效应在 [-10,10] 窗口、核心口径及不同行业与规模子样本中均稳健，安慰剂检验不显著。ChatGPT 首次发布时企业层面 AI 暴露度无显著解释力，表明市场定价从行业层面扩散至企业层面。为理解生成式 AI 的价值效应提供了微观证据。</p>
+<p><strong>关键词</strong>：生成式人工智能；GPT-4；事件研究；AI 暴露度；企业价值</p>
+<h2>一、引言</h2>
+<p>2022 年 11 月 30 日，OpenAI 发布 ChatGPT，生成式人工智能首次以对话式产品形态进入大众视野；2023 年 3 月 15 日，能力显著跃升的 GPT-4 发布，标志着大语言模型从"可用"走向"好用"。这两次外生技术冲击不仅改变了劳动力市场预期，也迅速传导至资本市场。一个自然的问题是：面对生成式 AI 的冲击，企业价值究竟是被"赋能"还是被"替代"？市场能否在企业层面识别不同公司的 AI 暴露程度？</p>
+<p>现有研究多从劳动力市场角度评估 AI 的冲击。Acemoglu et al.（2022）利用在线招聘数据发现，AI 暴露度高的企业在扩大 AI 招聘的同时减少了非 AI 岗位招聘；Felten et al.（2023）构建了基于大语言模型的职业与行业暴露度指标；Eloundou et al.（2023）估计大语言模型可能影响美国约 80% 的劳动者；Peng et al.（2023）发现 GitHub Copilot 可使开发者完成任务的速度提升约 56%。然而，从企业价值与资本市场定价角度，利用外生技术冲击检验"赋能还是替代"的微观证据仍然有限，尤其缺乏针对中国 A 股市场的经验研究。</p>
+<p>本文的边际贡献体现在三个方面。第一，在数据构造上，本文基于 2021 年年报文本自建 AI 暴露度指标，以关键词词频刻画企业在生成式 AI 冲击前的技术暴露程度，属于独特的数据构造。第二，在研究设计上，本文对比 ChatGPT 首次发布与 GPT-4 发布两次冲击，发现市场定价经历了从行业层面到企业层面的扩散：ChatGPT 发布时 AI 暴露度仅在行业层面有差异，加入行业固定效应后消失；而 GPT-4 发布后，同一行业内 AI 暴露度更高的公司获得显著更高的累计异常收益。第三，全部数据来自公开接口与公开年报，分析代码从原始数据开始可完整复现。</p>
+<p>本文余下部分安排如下：第二部分为文献综述与研究假说；第三部分为研究设计；第四部分为实证结果；第五部分为稳健性检验与进一步分析；第六部分为讨论与局限；第七部分为结论。</p>
+<h2>二、文献综述与研究假说</h2>
+<h3>（一）文献综述</h3>
+<p>关于人工智能经济效应的研究主要沿两条线索展开。第一条线索关注 AI 对劳动力市场的影响。Acemoglu et al.（2022）利用在线招聘数据发现，AI 暴露度较高的企业在扩大 AI 招聘的同时减少了非 AI 岗位招聘；Felten et al.（2023）构建了基于大语言模型的职业与行业暴露度指标；Eloundou et al.（2023）基于大语言模型能力评估认为，美国约 80% 的劳动者至少有 10% 的工作任务可能受到影响；Peng et al.（2023）通过 GitHub Copilot 实验发现，AI 辅助可使开发者完成任务的速度提升约 56%。</p>
+<p>第二条线索关注企业数字化与资本市场表现。吴非等（2021）基于 A 股上市公司年报文本构造数字化转型指标，发现数字化转型显著提升股票流动性；袁淳等（2021）发现数字化转型有助于降低企业分工中的交易成本，促进专业化分工。这些研究表明，年报文本词频是刻画企业技术特征的有效方式，且技术特征能够被资本市场定价。</p>
+<p>综上，现有文献已从劳动力市场和企业数字化转型角度积累了丰富证据，但针对生成式 AI 这一通用目的技术冲击，利用外生事件考察企业层面横截面定价差异的研究仍较缺乏。本文试图弥补这一空白。</p>
+<h3>（二）研究假说</h3>
+<p>生成式 AI 对企业价值的影响存在两种竞争性解释。<strong>赋能假说</strong>认为，AI 暴露度高的企业能够更快地将大模型技术嵌入研发、生产、营销与管理流程，降低成本、提升效率，从而在冲击中获得更高的市场估值；<strong>替代假说</strong>认为，AI 暴露度高的企业其现有业务更容易被大模型替代，竞争壁垒被削弱，市场反应更负面。</p>
+<p>GPT-4 的发布相较 ChatGPT 是一次显著的能力跃升，使市场对生成式 AI 的商业化前景形成了更明确的判断。据此提出：</p>
+<p><strong>H1（赋能假说）</strong>：GPT-4 发布后，AI 暴露度越高的公司，事件窗口内累计异常收益（CAR）越高。</p>
+<p><strong>H2（首次冲击的行业层面定价）</strong>：ChatGPT 首次发布时，市场对生成式 AI 的定价主要体现在行业层面；控制行业固定效应后，企业层面 AI 暴露度对 CAR 无显著解释力。</p>
+<p><strong>H3（异质性）</strong>：AI 暴露度的定价效应在不同行业属性与不同规模的公司中均存在。</p>
+<h2>三、研究设计</h2>
+<h3>（一）样本与数据</h3>
+<p>本文以 A 股上市公司为研究对象，数据来源如下：（1）个股日行情（后复权收盘价、成交额、换手率）与沪深 300 指数日行情来自公开行情接口；（2）行业分类来自公开行业分类数据；（3）年报文本来自巨潮资讯网公开披露的 2021 年年度报告 PDF。</p>
+<p>事件研究样本为 2021 年 9 月 1 日前上市、剔除 ST 与金融行业后的 3678 只 A 股，其中 3669 只在事件窗口内具有有效 CAR。AI 暴露度指标需要逐份解析年报，本文选取 2021 年末流通市值排名前 300 的非金融 A 股作为文本分析样本；剔除年报缺失或解析失败样本后，最终与财务控制变量匹配的回归样本为 296 家公司。</p>
+<h3>（二）AI 暴露度指标构造</h3>
+<p>本文使用 Python 的 <code>pypdf</code> 库提取 2021 年年度报告全文，统计 AI 相关关键词出现次数，并以每万字词频度量 AI 暴露度：</p>
+<div class="formula">AIExposure<sub>i</sub> = （AI 关键词出现次数<sub>i</sub> ÷ 年报总字符数<sub>i</sub>）× 10000</div>
+
+<p>本文构造两个口径：<strong>核心口径</strong>包括"人工智能、大模型、大语言模型、机器学习、深度学习、神经网络、自然语言处理、计算机视觉、语音识别、知识图谱、生成式、AIGC、ChatGPT、预训练模型"等 14 个关键词；<strong>宽口径</strong>在核心口径基础上增加"智能驾驶、自动驾驶、智能客服、智能机器人、智能制造、智能算法、AI、算法"等 8 个应用层关键词。回归中对指标取 <span class="math">ln(1+AIExposure)</span> 后进行标准化处理（z-score）。</p>
+<h3>（三）事件研究与模型设定</h3>
+<p><strong>事件日</strong>：主事件为 GPT-4 发布日 2023 年 3 月 15 日；对比事件为 ChatGPT 发布日 2022 年 11 月 30 日。</p>
+<p><strong>异常收益计算</strong>：以沪深 300 指数收益率为市场收益，采用市场模型估计正常收益：</p>
+<div class="formula">R<sub>it</sub> = α<sub>i</sub> + β<sub>i</sub>R<sub>mt</sub> + ε<sub>it</sub></div>
+
+<p>估计窗口为事件日前 [-250, -30] 个交易日，要求至少 120 个有效观测。异常收益 <span class="math">AR_it = R_it - (α̂<sub>i</sub> + β̂<sub>i</sub> R_mt)</span>，累计异常收益 <span class="math">CAR_i = Σ_t AR_it</span>，事件窗口分别为 [-1,1]、[-5,5] 与 [-10,10]。</p>
+<p><strong>横截面回归</strong>：</p>
+<div class="formula">CAR<sub>i</sub> = α + β·AIExposure<sub>i</sub> + γ·Controls<sub>i</sub> + δ<sub>j</sub> + ε<sub>i</sub></div>
+
+<p>其中 <span class="math">Controls_i</span> 包括：规模（事件前一日流通市值取对数，流通市值 = 成交额 / 换手率）、换手率（估计窗口均值）、波动率（估计窗口日收益标准差）、动量（估计窗口累计收益）、Beta（市场模型估计值）；<span class="math">δ_j</span> 为行业固定效应（观测数不少于 5 的行业单独设虚拟变量，其余归入"其他"）。标准误采用 HC1 异方差稳健标准误。</p>
+<h3>（四）描述性统计</h3>
+<p>表 1 报告了 GPT-4 事件样本的描述性统计。样本公司 CAR[-5,5] 均值为 -0.16%，标准差为 7.33%；宽口径 AI 暴露度均值为 0.4393（每万字），中位数为 0.0979，最大值为 11.19；核心口径均值为 0.1225，中位数为 0，说明超过半数公司在 2021 年年报中未提及核心 AI 术语。公司规模均值为 24.93，Beta 均值为 0.94。</p>
+<p><strong>表 1 描述性统计（N = 296）</strong></p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">标准差</th>
+<th style="text-align: right;">最小值</th>
+<th style="text-align: right;">中位数</th>
+<th style="text-align: right;">最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAR[-1,1]</td>
+<td style="text-align: right;">-0.0029</td>
+<td style="text-align: right;">0.0305</td>
+<td style="text-align: right;">-0.1085</td>
+<td style="text-align: right;">-0.0022</td>
+<td style="text-align: right;">0.0962</td>
+</tr>
+<tr>
+<td>CAR[-5,5]</td>
+<td style="text-align: right;">-0.0016</td>
+<td style="text-align: right;">0.0733</td>
+<td style="text-align: right;">-0.1928</td>
+<td style="text-align: right;">-0.0079</td>
+<td style="text-align: right;">0.4178</td>
+</tr>
+<tr>
+<td>CAR[-10,10]</td>
+<td style="text-align: right;">-0.0075</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">-0.2378</td>
+<td style="text-align: right;">-0.0199</td>
+<td style="text-align: right;">0.5199</td>
+</tr>
+<tr>
+<td>AI 暴露度（核心口径）</td>
+<td style="text-align: right;">0.1225</td>
+<td style="text-align: right;">0.4674</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">6.8731</td>
+</tr>
+<tr>
+<td>AI 暴露度（宽口径）</td>
+<td style="text-align: right;">0.4393</td>
+<td style="text-align: right;">1.1551</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">0.0979</td>
+<td style="text-align: right;">11.1856</td>
+</tr>
+<tr>
+<td>规模</td>
+<td style="text-align: right;">24.9266</td>
+<td style="text-align: right;">0.7750</td>
+<td style="text-align: right;">23.5372</td>
+<td style="text-align: right;">24.7969</td>
+<td style="text-align: right;">28.4188</td>
+</tr>
+<tr>
+<td>换手率</td>
+<td style="text-align: right;">0.0107</td>
+<td style="text-align: right;">0.0071</td>
+<td style="text-align: right;">0.0009</td>
+<td style="text-align: right;">0.0089</td>
+<td style="text-align: right;">0.0434</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td style="text-align: right;">0.0242</td>
+<td style="text-align: right;">0.0066</td>
+<td style="text-align: right;">0.0057</td>
+<td style="text-align: right;">0.0244</td>
+<td style="text-align: right;">0.0417</td>
+</tr>
+<tr>
+<td>动量</td>
+<td style="text-align: right;">-0.0467</td>
+<td style="text-align: right;">0.1650</td>
+<td style="text-align: right;">-0.4776</td>
+<td style="text-align: right;">-0.0576</td>
+<td style="text-align: right;">0.4641</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td style="text-align: right;">0.9361</td>
+<td style="text-align: right;">0.3118</td>
+<td style="text-align: right;">0.1687</td>
+<td style="text-align: right;">0.9543</td>
+<td style="text-align: right;">1.7932</td>
+</tr>
+</tbody>
+</table>
+<h2>四、实证结果</h2>
+<h3>（一）主回归结果</h3>
+<p>表 2 报告了 GPT-4 发布事件的横截面回归结果。列（1）为加入控制变量与行业固定效应的基准回归，AI 暴露度（宽口径）的系数为 0.0215，稳健标准误为 0.0072，t 值为 3.00，p 值为 0.003，在 1% 水平上显著。经济含义上，AI 暴露度每提高一个标准差，事件窗口 [-5,5] 内的 CAR 提高约 2.15 个百分点。列（2）不加行业固定效应，系数为 0.0272（t=4.78，p&lt;0.001），表明结果并非仅由行业间差异驱动。列（5）使用核心口径指标，系数为 0.0232（t=2.38，p=0.018），在 5% 水平上显著。上述结果支持 H1 的赋能假说。</p>
+<p>控制变量方面，波动率与动量的系数显著为负，说明高波动、前期涨幅较大的公司在事件窗口内表现更差；规模、换手率与 Beta 的系数不显著。</p>
+<p><strong>表 2 GPT-4 发布事件的横截面回归（被解释变量：CAR）</strong></p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">(1) CAR[-5,5]</th>
+<th style="text-align: right;">(2) CAR[-5,5]</th>
+<th style="text-align: right;">(3) CAR[-1,1]</th>
+<th style="text-align: right;">(4) CAR[-10,10]</th>
+<th style="text-align: right;">(5) CAR[-5,5]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 暴露度（宽口径，z）</td>
+<td style="text-align: right;">0.0215***</td>
+<td style="text-align: right;">0.0272***</td>
+<td style="text-align: right;">0.0025</td>
+<td style="text-align: right;">0.0342***</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">(0.0072)</td>
+<td style="text-align: right;">(0.0057)</td>
+<td style="text-align: right;">(0.0020)</td>
+<td style="text-align: right;">(0.0086)</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>AI 暴露度（核心口径，z）</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.0232**</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">(0.0097)</td>
+</tr>
+<tr>
+<td>控制变量</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+</tr>
+<tr>
+<td>行业固定效应</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+</tr>
+<tr>
+<td>N</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">296</td>
+</tr>
+<tr>
+<td>R²</td>
+<td style="text-align: right;">0.359</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.245</td>
+<td style="text-align: right;">0.399</td>
+<td style="text-align: right;">0.373</td>
+</tr>
+</tbody>
+</table>
+<p>注：括号内为 HC1 稳健标准误；<em><strong>、</strong>、</em> 分别表示在 1%、5%、10% 水平上显著。</p>
+<h3>（二）分组比较与异常收益路径</h3>
+<p>按宽口径 AI 暴露度中位数将样本分为高暴露组与低暴露组（各 148 家）。高暴露组 CAR[-5,5] 均值为 1.55%，低暴露组为 -1.87%，两组差异为 3.41 个百分点，Welch t 检验的 t 值为 4.11，p 值为 0.0001。图 1 描绘了事件窗口 [-10,10] 内两组平均异常收益的逐日路径：事件日之前两组走势接近，事件日之后第 2 日至第 8 日，高暴露组的平均异常收益持续高于低暴露组，呈现明显的正向漂移。</p>
+<p><img alt="图 1 GPT-4 发布前后平均异常收益：高/低 AI 暴露组" src="figures/fig_ar_path_gpt4.png" /></p>
+<h3>（三）对比事件：ChatGPT 首次发布</h3>
+<p>表 3 报告了 ChatGPT 发布事件（2022 年 11 月 30 日）的回归结果。列（1）加入行业固定效应后，AI 暴露度系数为 -0.0000（t=-0.01，p=0.991），完全不显著；列（2）不加行业固定效应时系数为 -0.0094（t=-3.01，p=0.003），显著为负；列（3）[-10,10] 窗口加入行业固定效应后仍不显著（p=0.808）。这一对比表明，ChatGPT 首次发布时，高 AI 暴露度公司相对低暴露度公司的负向表现主要来自行业层面（科技板块在 2022 年末宏观环境下面临轮动压力），而非企业层面 AI 暴露度的定价；直到 GPT-4 发布，市场才在同一行业内区分出 AI 受益者。这支持 H2。</p>
+<p><strong>表 3 ChatGPT 首次发布事件的回归结果（被解释变量：CAR）</strong></p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">(1) CAR[-5,5] 含行业FE</th>
+<th style="text-align: right;">(2) CAR[-5,5] 无行业FE</th>
+<th style="text-align: right;">(3) CAR[-10,10] 含行业FE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 暴露度（宽口径，z）</td>
+<td style="text-align: right;">-0.0000</td>
+<td style="text-align: right;">-0.0094***</td>
+<td style="text-align: right;">-0.0011</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">(0.0037)</td>
+<td style="text-align: right;">(0.0031)</td>
+<td style="text-align: right;">(0.0045)</td>
+</tr>
+<tr>
+<td>控制变量</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+</tr>
+<tr>
+<td>行业固定效应</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">是</td>
+</tr>
+<tr>
+<td>N</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">295</td>
+</tr>
+<tr>
+<td>R²</td>
+<td style="text-align: right;">0.391</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">0.516</td>
+</tr>
+</tbody>
+</table>
+<p>注：括号内为 HC1 稳健标准误；<em><strong>、</strong>、</em> 分别表示在 1%、5%、10% 水平上显著。</p>
+<h3>（四）异质性分析</h3>
+<p>表 4 将样本按行业属性与规模分组。列（1）为科技相关行业（电子信息、电子器件、仪器仪表、传媒娱乐等，50 家），系数为 0.0167（p=0.021）；列（2）为非科技行业（246 家），系数为 0.0235（p=0.022）。列（3）与列（4）按规模中位数分组，大公司与小公司的系数分别为 0.0259（p=0.004）与 0.0282（p&lt;0.001）。结果表明，AI 暴露度的定价效应并非仅存在于科技行业或大公司，而是在不同行业和规模的公司中普遍存在，支持 H3。</p>
+<p><strong>表 4 异质性分析（被解释变量：CAR[-5,5]）</strong></p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">(1) 科技行业</th>
+<th style="text-align: right;">(2) 非科技行业</th>
+<th style="text-align: right;">(3) 大公司</th>
+<th style="text-align: right;">(4) 小公司</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 暴露度（宽口径，z）</td>
+<td style="text-align: right;">0.0167**</td>
+<td style="text-align: right;">0.0235**</td>
+<td style="text-align: right;">0.0259***</td>
+<td style="text-align: right;">0.0282***</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">(0.0072)</td>
+<td style="text-align: right;">(0.0103)</td>
+<td style="text-align: right;">(0.0089)</td>
+<td style="text-align: right;">(0.0072)</td>
+</tr>
+<tr>
+<td>控制变量</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+</tr>
+<tr>
+<td>N</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">246</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">148</td>
+</tr>
+<tr>
+<td>R²</td>
+<td style="text-align: right;">0.396</td>
+<td style="text-align: right;">0.249</td>
+<td style="text-align: right;">0.302</td>
+<td style="text-align: right;">0.258</td>
+</tr>
+</tbody>
+</table>
+<p>注：括号内为 HC1 稳健标准误；<em><strong>、</strong>、</em> 分别表示在 1%、5%、10% 水平上显著。</p>
+<h2>五、稳健性检验</h2>
+<h3>（一）不同事件窗口</h3>
+<p>表 2 列（3）显示，在较短的 [-1,1] 窗口内，AI 暴露度系数为 0.0025（p=0.201），不显著；而在 [-5,5] 与 [-10,10] 窗口内系数分别增至 0.0215 与 0.0342，且均在 1% 水平上显著。这说明市场对 GPT-4 的反应并非在发布当日一步到位，而是在随后数日内逐步扩散与消化，与图 1 中第 2 日至第 8 日高暴露组持续跑赢的形态一致。</p>
+<h3>（二）更换暴露度口径</h3>
+<p>表 2 列（5）使用核心口径指标，系数为 0.0232（p=0.018），方向与显著性均与宽口径一致。核心口径中位数为 0，超过半数公司未提及核心 AI 术语，仍能得到显著结果，说明结论对指标构造方式不敏感。</p>
+<h3>（三）安慰剂检验</h3>
+<p>本文选取 2022 年 6 月 15 日、8 月 17 日、9 月 15 日与 10 月 19 日四个 ChatGPT 发布之前的交易日作为安慰剂事件日，重复主回归设定。表 5 显示，四个安慰剂日期的 AI 暴露度系数均不显著（p 值分别为 0.169、0.102、0.943、0.950），且系数绝对值明显小于主回归，说明主结果并非由 AI 暴露度与收益率的固有相关性驱动。</p>
+<p><strong>表 5 安慰剂检验（被解释变量：CAR[-5,5]，含行业固定效应）</strong></p>
+<table>
+<thead>
+<tr>
+<th>安慰剂事件日</th>
+<th style="text-align: right;">系数</th>
+<th style="text-align: right;">稳健标准误</th>
+<th style="text-align: right;">t 值</th>
+<th style="text-align: right;">p 值</th>
+<th style="text-align: right;">N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022-06-15</td>
+<td style="text-align: right;">-0.0066</td>
+<td style="text-align: right;">0.0048</td>
+<td style="text-align: right;">-1.38</td>
+<td style="text-align: right;">0.169</td>
+<td style="text-align: right;">295</td>
+</tr>
+<tr>
+<td>2022-08-17</td>
+<td style="text-align: right;">-0.0074</td>
+<td style="text-align: right;">0.0045</td>
+<td style="text-align: right;">-1.64</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">295</td>
+</tr>
+<tr>
+<td>2022-09-15</td>
+<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;">0.0036</td>
+<td style="text-align: right;">-0.07</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">296</td>
+</tr>
+<tr>
+<td>2022-10-19</td>
+<td style="text-align: right;">-0.0004</td>
+<td style="text-align: right;">0.0063</td>
+<td style="text-align: right;">-0.06</td>
+<td style="text-align: right;">0.950</td>
+<td style="text-align: right;">296</td>
+</tr>
+</tbody>
+</table>
+<h2>六、讨论与局限</h2>
+<p>本文结果支持"赋能假说"：GPT-4 发布后，市场在同一行业内给予 AI 暴露度更高的公司显著更高的异常收益。可能的解释是，GPT-4 展现出的通用推理与多模态能力使投资者相信，前期在 AI 领域有技术储备或应用布局的公司能够更快实现降本增效，从而提升企业价值。相比之下，ChatGPT 首次发布时，市场尚未形成对具体受益企业的清晰判断，反应更多体现在行业层面。</p>
+<p>本文也存在以下局限：第一，AI 暴露度基于 2021 年年报文本词频构造，可能存在"言行不一"的度量噪声，未来可结合专利、招聘、研发投入等多维数据改进；第二，样本为 2021 年末流通市值前 300 的非金融公司，结论对中小市值公司的外推需谨慎；第三，事件研究识别的是短期市场反应，无法直接观测长期经营绩效；第四，事件日附近可能叠加其他宏观信息，本文通过行业固定效应、不同窗口与安慰剂检验缓解，但仍无法完全排除混杂因素。</p>
+<h2>七、结论</h2>
+<p>本文利用 GPT-4 发布这一外生冲击，基于自建的 A 股上市公司 AI 暴露度指标，考察了生成式 AI 冲击的企业价值效应。主要结论如下：第一，GPT-4 发布后，AI 暴露度越高的公司累计异常收益显著更高，AI 暴露度每提高一个标准差，CAR[-5,5] 提高约 2.15 个百分点；第二，该效应在不同事件窗口、不同指标口径、不同行业与规模子样本中均稳健，且通过安慰剂检验；第三，ChatGPT 首次发布时企业层面 AI 暴露度无显著定价效应，市场定价经历了从行业层面到企业层面的扩散过程。本文为理解生成式 AI 的资本市场后果提供了微观证据，也为投资者识别 AI 受益企业提供了参考。</p>
+<h2>参考文献</h2>
+<ol>
+<li>Acemoglu, D., Autor, D., Hazell, J., &amp; Restrepo, P. (2022). Artificial Intelligence and Jobs: Evidence from Online Vacancies. <em>Journal of Labor Economics</em>, 40(S1), S293–S340.</li>
+<li>Eloundou, T., Manning, S., Mishkin, P., &amp; Rock, D. (2023). GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models. arXiv:2303.10130.</li>
+<li>Felten, E., Raj, M., &amp; Seamans, R. (2023). How will Language Modelers like ChatGPT Affect Occupations and Industries? arXiv:2303.01157.</li>
+<li>Peng, S., Kalliamvakou, E., Cihon, P., &amp; Demirer, M. (2023). The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv:2302.06590.</li>
+<li>吴非, 胡慧芷, 林慧妍, 任晓怡. (2021). 企业数字化转型与资本市场表现——来自股票流动性的经验证据. <em>管理世界</em>, 37(7), 130–144.</li>
+<li>袁淳, 肖土盛, 耿春晓, 盛誉. (2021). 数字化转型与企业分工：专业化还是纵向一体化. <em>中国工业经济</em>, (9), 137–155.</li>
+</ol>
+<h2>附录：变量定义</h2>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAR[-1,1] / CAR[-5,5] / CAR[-10,10]</td>
+<td>事件窗口内累计异常收益，市场模型估计</td>
+</tr>
+<tr>
+<td>AI 暴露度（核心口径）</td>
+<td>14 个核心 AI 关键词词频 / 年报总字符数 × 10000</td>
+</tr>
+<tr>
+<td>AI 暴露度（宽口径）</td>
+<td>核心关键词 + 8 个应用层关键词词频 / 年报总字符数 × 10000</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>ln(事件前一日成交额 / 换手率)，近似流通市值</td>
+</tr>
+<tr>
+<td>换手率</td>
+<td>估计窗口内日均换手率</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td>估计窗口内日收益率标准差</td>
+</tr>
+<tr>
+<td>动量</td>
+<td>估计窗口内累计收益率</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td>市场模型估计的 β 系数</td>
+</tr>
+<tr>
+<td>行业固定效应</td>
+<td>观测数 ≥ 5 的行业单独设虚拟变量，其余归入"其他"</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
