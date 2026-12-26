@@ -1,0 +1,17 @@
+# 敏感信息：API key 等，绝不能提交
+.env
+*.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# 系统文件
+.DS_Store
+
+# 商业数据库 / 内部数据：禁止上传 GitHub（只放内部网盘）
+data/商业数据/
+data/internal/
