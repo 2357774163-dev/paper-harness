@@ -39,16 +39,11 @@ li{margin-bottom:5px;}
 <body>
 <div class="page">
 <h1>生成式 AI 冲击与企业价值——基于 GPT-4 发布的准自然实验</h1>
-<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文解析 297 份 2021 年年报（合计 7606 万字，最长 516 页），构造 A 股公司 AI 暴露度（词频 / 总字符 × 10000）：134 家提过"人工智能"（776 次），1 家提过"大模型"。事件研究回归 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 窗口 0.0342；核心口径 0.0232；4 个安慰剂日均不显著。ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
+<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文解析 297 份 2021 年年报（7606 万字），以 AI 关键词词频 / 总字符 × 10000 构造 A 股公司暴露度：134 家提过"人工智能"（776 次），1 家提过"大模型"。事件研究 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 系数 0.0215（t=3.00，p=0.0027），高低组差 3.41 个百分点（t=4.11），[-10,10] 0.0342，核心口径 0.0232，4 个安慰剂日均不显著；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
 <p><strong>关键词</strong>：生成式人工智能；GPT-4；事件研究；AI 暴露度；企业价值</p>
 <h2>一、引言</h2>
-<p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布；相隔 105 天；均来自海外单一公司，A 股 3678 家上市公司事前无法影响。</p>
-<p>推断：赋能（大模型接入研发、客服、营销，人力成本下降，估值上升）与替代（原有业务被复制，壁垒变薄，估值下降）方向相反；2021 年年报中 297 份里 1 家写过"大模型"（3 次）、0 家写过"ChatGPT"，事前文本无法分辨两种推断。</p>
-<p>结果：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027，R²=0.359）；高、低暴露组各 148 家，均值 0.0155 与 -0.0187，差 0.0341（t=4.11，p=0.0001）；[-10,10] 窗口 0.0342（p=0.0001）；核心口径 0.0232（p=0.0175）；4 个安慰剂日 p 值 0.169、0.102、0.943、0.950。</p>
-<p>对照：ChatGPT 事件含行业固定效应系数 -0.0000（p=0.991，N=295），不含 -0.0094（p=0.003）。同一批公司、同一个指标，两次事件结果相反。</p>
-<p>文献：劳动支四项（Acemoglu et al., 2022；Felten et al., 2023；Eloundou et al., 2023；Peng et al., 2023），测量单位为岗位或任务；资本支两项（吴非等，2021；袁淳等，2021），以年报词频或分工为解释变量；外生事件下企业层面 AI 暴露度与股票定价的 A 股证据未见。明细见第二节表 0。</p>
-<p>本文补三处。数据：300 份年报逐份解析，两套关键词口径，原始文件与解析日志在仓库。设计：同一指标套 2022-11-30 与 2023-03-15 两个事件，含行业固定效应系数分别为 -0.0000 与 0.0215。复现：行情、行业、年报全部公开，代码从原始文件跑到表 2 至表 5，两套独立 harness 各跑一遍，26 项数字一致。</p>
-<p>后文安排：第二节文献与假说；第三节数据、指标与模型；第四节主回归、分组、对照事件、异质性；第五节窗口、口径、安慰剂；第六节讨论与局限；第七节结论。</p>
+<p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布；相隔 105 天，均来自海外单一公司，A 股 3678 家公司事前无法影响。2021 年年报中 297 份里 1 家写过"大模型"（3 次）、0 家写过"ChatGPT"，事前文本无法分辨赋能与替代两种推断。</p>
+<p>结果：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027）；高低组各 148 家，均值 0.0155 与 -0.0187，差 0.0341（t=4.11，p=0.0001）；[-10,10] 0.0342；核心口径 0.0232；4 个安慰剂日 p 值 0.169–0.950；ChatGPT 事件含行业固定效应 -0.0000（p=0.991），不含 -0.0094（p=0.003）。文献对照见表 0，数据、指标与模型见第三节。</p>
 <h2>二、文献综述与研究假说</h2>
 <h3>（一）文献综述</h3>
 <p><strong>表 0 相关文献与本文的关系</strong></p>
@@ -465,8 +460,6 @@ li{margin-bottom:5px;}
 </table>
 <p>注：4 个安慰剂事件样本合并后统一确定行业固定效应分组（观测数 ≥ 5 的行业单独设虚拟变量）；AI 暴露度在每个事件子样本内分别标准化。</p>
 <h2>六、讨论与局限</h2>
-<p>结果汇总：[-5,5] 0.0215（t=3.00，p=0.0027）；[-10,10] 0.0342（p=0.0001）；核心口径 0.0232（p=0.0175）；高低组差 3.41 个百分点（t=4.11）；安慰剂 4 日 p 值 0.169、0.102、0.943、0.950；ChatGPT 含行业固定效应 -0.0000（p=0.991）、不含 -0.0094（p=0.003）。方向、显著性、安慰剂三项均指向赋能渠道，定价发生在行业内部。</p>
-<p>解释：宽口径大于 0 的 208 家、核心口径大于 0 的 135 家，在 GPT-4 事件中对应 2.15 个百分点/标准差的定价差异；ChatGPT 事件同一指标含行业固定效应 -0.0000（p=0.991）。</p>
 <p>局限四条。其一，度量：年报词频记录"说了什么"，297 份年报中 208 家宽口径大于 0，写与做未必一致，接入专利、招聘、研发数据可改进。其二，样本：仅 2021 年末流通市值前 300 的非金融股，回归 296 家，中小市值公司不在其中。其三，时间：事件研究只识别 [-10,10] 日市场反应，长期绩效未检验。其四，混杂：2023-03-15 前后存在其他宏观消息，行业固定效应、3 个窗口、4 个安慰剂日可缓解但不能排除。</p>
 <h2>七、结论</h2>
 <p>本文用 GPT-4 发布（2023-03-15）做外生冲击，以 2021 年年报词频构造 296 家 A 股公司的 AI 暴露度，检验事件窗口异常收益。[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027），每标准差 2.15 个百分点；高、低暴露组差 3.41 个百分点（t=4.11，p=0.0001）；[-10,10] 窗口 0.0342（p=0.0001），核心口径 0.0232（p=0.0175）；科技与非科技、大与小规模四组系数 0.0167–0.0282，p 值 0.021、0.022、0.004、&lt;0.001；4 个安慰剂日 p 值 0.169–0.950；ChatGPT 首发含行业固定效应 -0.0000（p=0.991），不含 -0.0094（p=0.003）。</p>
@@ -774,6 +767,225 @@ li{margin-bottom:5px;}
 </tr>
 </tbody>
 </table>
+<h3>表 A5 分组逐日平均异常收益（对应图 1，N = 296）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">相对交易日</th>
+<th style="text-align: right;">低暴露组</th>
+<th style="text-align: right;">高暴露组</th>
+<th style="text-align: right;">差（高 - 低）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">-10</td>
+<td style="text-align: right;">-0.0075</td>
+<td style="text-align: right;">-0.0016</td>
+<td style="text-align: right;">0.0059</td>
+</tr>
+<tr>
+<td style="text-align: right;">-9</td>
+<td style="text-align: right;">0.0012</td>
+<td style="text-align: right;">-0.0001</td>
+<td style="text-align: right;">-0.0013</td>
+</tr>
+<tr>
+<td style="text-align: right;">-8</td>
+<td style="text-align: right;">0.0005</td>
+<td style="text-align: right;">-0.0029</td>
+<td style="text-align: right;">-0.0034</td>
+</tr>
+<tr>
+<td style="text-align: right;">-7</td>
+<td style="text-align: right;">0.0037</td>
+<td style="text-align: right;">0.0038</td>
+<td style="text-align: right;">0.0001</td>
+</tr>
+<tr>
+<td style="text-align: right;">-6</td>
+<td style="text-align: right;">0.0019</td>
+<td style="text-align: right;">-0.0060</td>
+<td style="text-align: right;">-0.0079</td>
+</tr>
+<tr>
+<td style="text-align: right;">-5</td>
+<td style="text-align: right;">0.0011</td>
+<td style="text-align: right;">0.0047</td>
+<td style="text-align: right;">0.0036</td>
+</tr>
+<tr>
+<td style="text-align: right;">-4</td>
+<td style="text-align: right;">-0.0022</td>
+<td style="text-align: right;">0.0017</td>
+<td style="text-align: right;">0.0039</td>
+</tr>
+<tr>
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">-0.0001</td>
+<td style="text-align: right;">-0.0026</td>
+<td style="text-align: right;">-0.0024</td>
+</tr>
+<tr>
+<td style="text-align: right;">-2</td>
+<td style="text-align: right;">-0.0020</td>
+<td style="text-align: right;">-0.0001</td>
+<td style="text-align: right;">0.0019</td>
+</tr>
+<tr>
+<td style="text-align: right;">-1</td>
+<td style="text-align: right;">-0.0002</td>
+<td style="text-align: right;">-0.0006</td>
+<td style="text-align: right;">-0.0004</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;">-0.0004</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">-0.0035</td>
+<td style="text-align: right;">-0.0014</td>
+<td style="text-align: right;">0.0021</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-0.0056</td>
+<td style="text-align: right;">0.0054</td>
+<td style="text-align: right;">0.0110</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.0018</td>
+<td style="text-align: right;">0.0041</td>
+<td style="text-align: right;">0.0060</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.0014</td>
+<td style="text-align: right;">0.0011</td>
+<td style="text-align: right;">-0.0004</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.0054</td>
+<td style="text-align: right;">0.0034</td>
+<td style="text-align: right;">0.0088</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.0056</td>
+<td style="text-align: right;">0.0045</td>
+<td style="text-align: right;">0.0102</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">-0.0018</td>
+<td style="text-align: right;">0.0053</td>
+<td style="text-align: right;">0.0071</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">-0.0006</td>
+<td style="text-align: right;">0.0023</td>
+<td style="text-align: right;">0.0030</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.0020</td>
+<td style="text-align: right;">-0.0059</td>
+<td style="text-align: right;">-0.0079</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-0.0034</td>
+<td style="text-align: right;">-0.0018</td>
+<td style="text-align: right;">0.0016</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A6 回归样本行业分布（N = 296）</h3>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th style="text-align: right;">公司数</th>
+<th>行业</th>
+<th style="text-align: right;">公司数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未知</td>
+<td style="text-align: right;">55</td>
+<td>化工行业</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>电子器件</td>
+<td style="text-align: right;">22</td>
+<td>其它行业</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>电子信息</td>
+<td style="text-align: right;">20</td>
+<td>房地产</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>生物制药</td>
+<td style="text-align: right;">16</td>
+<td>发电设备</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>汽车制造</td>
+<td style="text-align: right;">15</td>
+<td>煤炭行业</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>机械行业</td>
+<td style="text-align: right;">13</td>
+<td>仪器仪表</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>酿酒行业</td>
+<td style="text-align: right;">12</td>
+<td>化纤行业</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>交通运输</td>
+<td style="text-align: right;">11</td>
+<td>电器行业</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>有色金属</td>
+<td style="text-align: right;">11</td>
+<td>商业百货</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>电力行业</td>
+<td style="text-align: right;">10</td>
+<td>医疗器械</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>建筑建材</td>
+<td style="text-align: right;">10</td>
+<td>其他（观测 &lt; 5 的 16 个行业）</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+<p>注：行业固定效应取观测数 ≥ 5 的 21 个行业单独设虚拟变量，"其他"组 40 家。</p>
 <h3>表 A4 变量定义</h3>
 <table>
 <thead>
