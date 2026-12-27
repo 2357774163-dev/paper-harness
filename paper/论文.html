@@ -39,10 +39,10 @@ li{margin-bottom:5px;}
 <body>
 <div class="page">
 <h1>生成式 AI 冲击与企业价值——基于 GPT-4 发布的准自然实验</h1>
-<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文用 297 份 2021 年年报（7606 万字）词频构造 A 股公司 AI 暴露度（134 家提过"人工智能"）。事件研究 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 系数 0.0215（t=3.00），高低组差 3.41 个百分点（t=4.11），[-10,10] 0.0342，核心口径 0.0232，4 个安慰剂日均不显著；ChatGPT 首发 -0.0000（p=0.991）。</p>
+<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文用 297 份 2021 年年报词频构造 A 股公司 AI 暴露度（134 家提过"人工智能"）。事件研究 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 系数 0.0215（t=3.00），高低组差 3.41 个百分点（t=4.11），[-10,10] 0.0342，核心口径 0.0232，安慰剂均不显著；ChatGPT 首发 -0.0000（p=0.991）。</p>
 <p><strong>关键词</strong>：生成式人工智能；GPT-4；事件研究；AI 暴露度；企业价值</p>
 <h2>一、引言</h2>
-<p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布。结果：[-5,5] 系数 0.0215（t=3.00）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 0.0342；核心口径 0.0232；安慰剂均不显著；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
+<p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布。结果：[-5,5] 系数 0.0215（t=3.00）；高低组差 3.41 个百分点（t=4.11）；安慰剂均不显著；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
 <h2>二、文献综述与研究假说</h2>
 <h3>（一）文献综述</h3>
 <p><strong>表 0 相关文献与本文的关系</strong></p>
@@ -108,7 +108,7 @@ li{margin-bottom:5px;}
 <p>用 Python 的 <code>pypdf</code> 逐页抽取年报文本，统计关键词出现次数，除以总字符数再乘 10000：</p>
 <div class="formula">AIExposure<sub>i</sub> = （AI 关键词出现次数<sub>i</sub> ÷ 年报总字符数<sub>i</sub>）× 10000</div>
 
-<p>核心口径 14 个技术词（见表 A1），宽口径在核心口径外再加 8 个应用层词（见表 A7）。两套口径相关 0.813；宽口径覆盖 208 家、核心口径 135 家；"人工智能"134 家（45.1%），"大模型"1 家。主回归用宽口径，回归前取 ln(1+x) 并标准化。</p>
+<p>核心口径 14 个技术词（见表 A1），宽口径在核心口径外再加 8 个应用层词（见表 A7）。两套口径的覆盖与分布见表 A10；主回归用宽口径，回归前取 ln(1+x) 并标准化。</p>
 <h3>（三）事件研究与模型设定</h3>
 <p>主事件日 2023-03-15（GPT-4 发布），对照事件日 2022-11-30（ChatGPT 发布）。</p>
 <p>市场模型：<span class="math">R_it = α_i + β_i R_mt + ε_it</span>，<span class="math">R_mt</span> 为沪深 300 指数日收益率，估计窗口 [-250,-30]，最少 120 个有效观测；GPT-4 事件估计窗口为 2022-03-04 至 2023-02-01，221 个交易日。异常收益 <span class="math">AR_it = R_it - (α̂<sub>i</sub> + β̂<sub>i</sub> R_mt)</span>，窗口内求和得 CAR。窗口 [-1,1]、[-5,5]、[-10,10] 的最少有效交易日分别为 3、9、16 天（约窗口长度的三分之二），不足记为缺失。</p>
@@ -409,7 +409,7 @@ li{margin-bottom:5px;}
 <h3>（二）更换暴露度口径</h3>
 <p>表 2 列（5）：核心口径系数 0.0232，p=0.0175，与宽口径 0.0215 接近。核心口径中位数 0，135 家公司大于 0，在分布如此偏的情况下仍显著，说明指标构造方式不改变结论。</p>
 <h3>（三）安慰剂检验</h3>
-<p>安慰剂日取 ChatGPT 发布之前的 4 个交易日：2022-06-15、2022-08-17、2022-09-15、2022-10-19。表 5：系数 -0.0066、-0.0074、-0.0003、-0.0004，p 值 0.169、0.102、0.943、0.950，均不显著；绝对值最大 0.0074，约为主回归 0.0215 的三分之一。</p>
+<p>安慰剂日取 ChatGPT 发布之前的 4 个交易日（2022-06-15、2022-08-17、2022-09-15、2022-10-19），结果见表 5。</p>
 <p><strong>表 5 安慰剂检验（被解释变量：CAR[-5,5]，含行业固定效应）</strong></p>
 <table>
 <thead>
@@ -1281,6 +1281,41 @@ li{margin-bottom:5px;}
 </tr>
 </tbody>
 </table>
+<h3>表 A10 两套关键词口径的覆盖与分布（297 份 2021 年年报）</h3>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th style="text-align: right;">词数</th>
+<th style="text-align: right;">覆盖公司数（&gt;0）</th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">中位数</th>
+<th style="text-align: right;">最大值</th>
+<th style="text-align: right;">相关系数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心口径</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">0.1225</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">6.8731</td>
+<td style="text-align: right;">0.813</td>
+</tr>
+<tr>
+<td>宽口径</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">0.4393</td>
+<td style="text-align: right;">0.0979</td>
+<td style="text-align: right;">11.1856</td>
+<td style="text-align: right;">0.813</td>
+</tr>
+</tbody>
+</table>
+<p>注：单位每万字词频；297 份年报中提及"人工智能"134 家（45.1%）、"大模型"1 家、"ChatGPT""AIGC""生成式"各 0 家。</p>
 <h2>参考文献</h2>
 <ol>
 <li>Acemoglu, D., Autor, D., Hazell, J., &amp; Restrepo, P. (2022). Artificial Intelligence and Jobs: Evidence from Online Vacancies. <em>Journal of Labor Economics</em>, 40(S1), S293–S340.</li>
