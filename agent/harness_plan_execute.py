@@ -10,9 +10,8 @@ import json
 import re
 from typing import Any
 
-from .harness_react import parse_args
 from .llm import LLMClient
-from .tools import TOOL_SCHEMAS, execute_tool
+from .tools import TOOL_SCHEMAS, handle_tool_call
 from .transcript import Transcript
 
 PLANNER_PROMPT = """你是一名实证研究项目的规划者。请把用户的实证任务拆解为 4–8 个可执行步骤。
@@ -22,8 +21,12 @@ PLANNER_PROMPT = """你是一名实证研究项目的规划者。请把用户的
 
 EXECUTOR_PROMPT = """你是一名严谨的金融计量研究助手，正在执行多步计划中的某一步。
 可用工具：list_files / read_file / write_file / grep_text / run_python。
-要求：实际运行代码得到结果，不要臆造数字；只完成当前步骤，完成后停止调用工具，
-用简洁中文汇报本步做了什么、得到了哪些关键数字或文件。"""
+要求：
+1. 实际运行代码得到结果，不要臆造数字；只完成当前步骤，完成后停止调用工具，用简洁中文汇报关键数字或文件。
+2. 探查要克制：了解字段后立即写脚本并运行；禁止反复执行相同或近似的探查代码。
+3. 正确姿势是「write_file 写脚本 → run_python 运行脚本 → 读输出」；每次 run_python 都必须推进任务。
+4. write_file 必须填相对路径；内容过长时分块写入，避免参数被截断。
+5. 若某个工具调用失败，不要用相同参数反复重试，换一种做法。"""
 
 SYNTH_PROMPT = """你是实证研究项目的汇总者。根据各步骤的执行记录，给出最终答案。
 要求：用简洁中文；必须逐项列出任务要求核对的关键数字，并说明是否与目标一致；
@@ -44,11 +47,13 @@ class PlanExecuteHarness:
     name = "plan_execute"
 
     def __init__(self, llm: LLMClient, transcript: Transcript,
-                 max_steps: int = 8, max_substeps: int = 10):
+                 max_steps: int = 8, max_substeps: int = 10, max_tokens: int = 8192):
         self.llm = llm
         self.t = transcript
         self.max_steps = max_steps
         self.max_substeps = max_substeps
+        self.max_tokens = max_tokens
+        self.guard: dict = {}
 
     # ---------- 阶段 1：规划 ----------
     def _plan(self, task: str) -> list[dict]:
@@ -79,20 +84,29 @@ class PlanExecuteHarness:
         self.t.system(EXECUTOR_PROMPT, f"executor step {idx + 1}")
         self.t.user(user_msg)
         output = ""
+        last_sig: tuple | None = None
+        repeat = 0
         for sub in range(1, self.max_substeps + 1):
-            resp = self.llm.chat(messages, tools=TOOL_SCHEMAS, max_tokens=2048)
+            resp = self.llm.chat(messages, tools=TOOL_SCHEMAS, max_tokens=self.max_tokens)
             self.t.assistant(resp.content, resp.tool_calls, resp.usage)
             messages.append(resp.message())
             if not resp.tool_calls:
                 output = resp.content
                 break
             for tc in resp.tool_calls:
-                fn = tc.get("function", {})
-                name, raw_args = fn.get("name", ""), fn.get("arguments", "")
-                result = execute_tool(name, parse_args(raw_args),
-                                      step_tag=f"plan_step{idx + 1}_sub{sub}")
+                name, raw_args, result = handle_tool_call(
+                    tc, step_tag=f"plan_step{idx + 1}_sub{sub}", guard=self.guard)
                 self.t.tool(name, raw_args, result)
                 messages.append({"role": "tool", "tool_call_id": tc.get("id", ""), "content": result})
+                sig = (name, result[:300])
+                repeat = repeat + 1 if sig == last_sig else 0
+                last_sig = sig
+            if repeat >= 2:
+                msg = "⚠️ 检测到重复探查，立即停止，基于已有信息完成本步骤并汇报。"
+                self.t.record("intervention", "system", msg, {"kind": "repeat_warn"})
+                messages.append({"role": "user", "content": msg})
+            if repeat >= 4:
+                break
         if not output:
             messages.append({"role": "user", "content": "请停止调用工具，直接汇报本步骤结果。"})
             resp = self.llm.chat(messages, tools=None, max_tokens=1200)

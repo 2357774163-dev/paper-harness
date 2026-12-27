@@ -1,6 +1,7 @@
 """工具层：Agent 可调用的文件与代码执行工具（限定在工作区内）。"""
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -204,6 +205,8 @@ def execute_tool(name: str, args: dict, step_tag: str = "step") -> str:
             return read_file(args.get("path", ""), int(args.get("start_line", 1)),
                              int(args.get("max_lines", 200)))
         if name == "write_file":
+            if not str(args.get("path", "")).strip():
+                return "[参数错误] write_file 的 path 不能为空，请填写相对路径，例如 agent/outputs/react/results.json"
             return write_file(args.get("path", ""), args.get("content", ""))
         if name == "grep_text":
             return grep_text(args.get("pattern", ""), args.get("path", "."), args.get("glob", ""))
@@ -212,3 +215,36 @@ def execute_tool(name: str, args: dict, step_tag: str = "step") -> str:
         return f"未知工具：{name}"
     except Exception as e:  # noqa: BLE001
         return f"[工具异常] {type(e).__name__}: {e}"
+
+
+_FAIL_PREFIXES = ("[工具异常]", "[执行失败]", "[超时]", "[参数错误]", "[参数解析失败]", "[重复调用拦截]")
+
+
+def handle_tool_call(tc: dict, step_tag: str, guard: dict) -> tuple[str, str, str]:
+    """解析并执行一个 tool_call，带参数截断保护与重复失败拦截。
+
+    guard: 记录 (name, raw_args) -> 连续失败次数（跨步骤共享）。
+    返回 (工具名, 原始参数, 结果文本)。
+    """
+    fn = tc.get("function", {}) or {}
+    name, raw = fn.get("name", ""), fn.get("arguments", "") or ""
+    key = (name, raw)
+    if guard.get(key, 0) >= 2:
+        return name, raw, ("[重复调用拦截] 相同参数的调用已经失败 2 次，禁止再次重试。"
+                           "请换一种做法：例如把长文件拆成多次小块 write_file，"
+                           "或改用 run_python 生成文件；先向用户/任务说明当前障碍。")
+    try:
+        args = json.loads(raw) if raw.strip() else {}
+        if not isinstance(args, dict):
+            raise ValueError("arguments 不是 JSON 对象")
+    except Exception:  # noqa: BLE001
+        guard[key] = guard.get(key, 0) + 1
+        return name, raw, ("[参数解析失败] arguments 不是合法 JSON（通常是输出被截断）。"
+                           "请缩短本次写入的内容：把文件拆成 2–3 段分次 write_file 追加，"
+                           "或改用 run_python 生成文件。")
+    result = execute_tool(name, args, step_tag=step_tag)
+    if result.startswith(_FAIL_PREFIXES):
+        guard[key] = guard.get(key, 0) + 1
+    else:
+        guard.pop(key, None)
+    return name, raw, result

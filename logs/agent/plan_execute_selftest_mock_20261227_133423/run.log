@@ -1,0 +1,25 @@
+[13:34:23] [RUN] start harness=plan_execute_selftest task=mock
+[13:34:23] [user] role=user len=33
+[13:34:23] [phase] role=system len=8
+[13:34:23] [system] role=system len=171
+[13:34:23] [assistant] role=assistant len=85
+[13:34:23] [plan] role=assistant len=74
+[13:34:23] [phase] role=system len=18
+[13:34:23] [system] role=system len=165
+[13:34:23] [user] role=user len=122
+[13:34:23] [assistant] role=assistant len=0
+[13:34:23] [tool] role=tool len=450
+[13:34:23] [assistant] role=assistant len=13
+[13:34:23] [step_output] role=assistant len=13
+[13:34:23] [phase] role=system len=17
+[13:34:23] [system] role=system len=165
+[13:34:23] [user] role=user len=147
+[13:34:23] [assistant] role=assistant len=0
+[13:34:23] [tool] role=tool len=17
+[13:34:23] [assistant] role=assistant len=8
+[13:34:23] [step_output] role=assistant len=8
+[13:34:23] [phase] role=system len=14
+[13:34:23] [system] role=system len=88
+[13:34:23] [assistant] role=assistant len=11
+[13:34:23] [final] role=assistant len=11
+[13:34:23] [USAGE] {"harness": "plan_execute_selftest", "task": "mock", "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "calls": 6}, "cost_cny_estimate": 0.0, "finished_at": "2026-12-27T13:34:23"}

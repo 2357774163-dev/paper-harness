@@ -1,0 +1,11 @@
+import pandas as pd
+d = pd.read_csv('data/raw/stock_daily.csv.gz', usecols=['date','symbol','close','turnover','amount'])
+print(d['date'].min(), d['date'].max(), d['date'].nunique())
+idx = pd.read_csv('data/raw/index_000300.csv')
+print(idx['date'].min(), idx['date'].max(), idx['date'].nunique())
+print('dates in stock not in index:', len(set(d['date'])-set(idx['date'])))
+print('dates in index not in stock:', len(set(idx['date'])-set(d['date'])))
+print(sorted(set(idx['date'])-set(d['date']))[:10])
+print('n symbols in daily:', d['symbol'].nunique())
+print('close<=0:', (d['close']<=0).sum(), 'turnover nan:', d['turnover'].isna().sum(), 'amount nan:', d['amount'].isna().sum())
+print(d['turnover'].describe())

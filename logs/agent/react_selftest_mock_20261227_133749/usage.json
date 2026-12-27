@@ -1,0 +1,12 @@
+{
+  "harness": "react_selftest",
+  "task": "mock",
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "calls": 2
+  },
+  "cost_cny_estimate": 0.0,
+  "finished_at": "2026-12-27T13:37:49"
+}

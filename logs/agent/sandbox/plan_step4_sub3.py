@@ -1,0 +1,12 @@
+import pandas as pd
+ai = pd.read_csv("data/processed/ai_exposure.csv")
+print(ai.columns.tolist())
+print(ai.head(3).to_string())
+print(ai.dtypes)
+print("n:", len(ai))
+ind = pd.read_csv("data/raw/industry_map.csv")
+print(ind.columns.tolist()); print(ind.head(3).to_string())
+sl = pd.read_csv("data/raw/stock_list.csv")
+print(sl.columns.tolist()); print(sl.head(3).to_string())
+d = pd.read_csv("data/raw/stock_daily.csv.gz", nrows=3)
+print(d.columns.tolist()); print(d.to_string())

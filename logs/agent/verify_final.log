@@ -1,0 +1,58 @@
+
+== react: 26/26 通过 ==
+  [OK ] gpt4_main.n: agent=296 ref=296 
+  [OK ] gpt4_main.coef: agent=0.02155 ref=0.02155 
+  [OK ] gpt4_main.se: agent=0.00719 ref=0.00719 
+  [OK ] gpt4_main.t: agent=2.99905 ref=2.99905 
+  [OK ] gpt4_main.p: agent=0.00271 ref=0.00271 
+  [OK ] gpt4_main.r2: agent=0.35888 ref=0.35888 
+  [OK ] group_ttest.n_high: agent=148 ref=148 
+  [OK ] group_ttest.high_mean: agent=0.01547 ref=0.0155 
+  [OK ] group_ttest.n_low: agent=148 ref=148 
+  [OK ] group_ttest.low_mean: agent=-0.01867 ref=-0.0187 
+  [OK ] group_ttest.diff: agent=0.03413 ref=0.0341 
+  [OK ] group_ttest.t: agent=4.10973 ref=4.11 
+  [OK ] group_ttest.p: agent=5e-05 ref=0.0001 
+  [OK ] chatgpt_main.n: agent=295 ref=295 
+  [OK ] chatgpt_main.coef: agent=-4e-05 ref=-4e-05 
+  [OK ] chatgpt_main.se: agent=0.0037 ref=0.0037 
+  [OK ] chatgpt_main.t: agent=-0.0116 ref=-0.0116 
+  [OK ] chatgpt_main.p: agent=0.99075 ref=0.99075 
+  [OK ] placebo.2022-06-15.coef: agent=-0.00661 ref=-0.00661 
+  [OK ] placebo.2022-06-15.p: agent=0.16891 ref=0.16891 
+  [OK ] placebo.2022-08-17.coef: agent=-0.00735 ref=-0.00735 
+  [OK ] placebo.2022-08-17.p: agent=0.10174 ref=0.10174 
+  [OK ] placebo.2022-09-15.coef: agent=-0.00026 ref=-0.00026 
+  [OK ] placebo.2022-09-15.p: agent=0.94271 ref=0.94271 
+  [OK ] placebo.2022-10-19.coef: agent=-0.00039 ref=-0.00039 
+  [OK ] placebo.2022-10-19.p: agent=0.95008 ref=0.95008 
+
+== plan_execute: 26/26 通过 ==
+  [OK ] gpt4_main.n: agent=296 ref=296 
+  [OK ] gpt4_main.coef: agent=0.02155 ref=0.02155 
+  [OK ] gpt4_main.se: agent=0.00719 ref=0.00719 
+  [OK ] gpt4_main.t: agent=2.99905 ref=2.99905 
+  [OK ] gpt4_main.p: agent=0.00271 ref=0.00271 
+  [OK ] gpt4_main.r2: agent=0.35888 ref=0.35888 
+  [OK ] group_ttest.n_high: agent=148 ref=148 
+  [OK ] group_ttest.high_mean: agent=0.01547 ref=0.0155 
+  [OK ] group_ttest.n_low: agent=148 ref=148 
+  [OK ] group_ttest.low_mean: agent=-0.01867 ref=-0.0187 
+  [OK ] group_ttest.diff: agent=0.03413 ref=0.0341 
+  [OK ] group_ttest.t: agent=4.10973 ref=4.11 
+  [OK ] group_ttest.p: agent=5e-05 ref=0.0001 
+  [OK ] chatgpt_main.n: agent=295 ref=295 
+  [OK ] chatgpt_main.coef: agent=-4e-05 ref=-4e-05 
+  [OK ] chatgpt_main.se: agent=0.00371 ref=0.0037 
+  [OK ] chatgpt_main.t: agent=-0.0116 ref=-0.0116 
+  [OK ] chatgpt_main.p: agent=0.99075 ref=0.99075 
+  [OK ] placebo.2022-06-15.coef: agent=-0.00663 ref=-0.00661 
+  [OK ] placebo.2022-06-15.p: agent=0.1686 ref=0.16891 
+  [OK ] placebo.2022-08-17.coef: agent=-0.00734 ref=-0.00735 
+  [OK ] placebo.2022-08-17.p: agent=0.10177 ref=0.10174 
+  [OK ] placebo.2022-09-15.coef: agent=-0.00026 ref=-0.00026 
+  [OK ] placebo.2022-09-15.p: agent=0.94271 ref=0.94271 
+  [OK ] placebo.2022-10-19.coef: agent=-0.00039 ref=-0.00039 
+  [OK ] placebo.2022-10-19.p: agent=0.95008 ref=0.95008 
+
+报告已写入 /Users/gujing/Documents/Trae-CN/temp_20261226_03/agent/outputs/verification_report.md

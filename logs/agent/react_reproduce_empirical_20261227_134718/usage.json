@@ -1,0 +1,12 @@
+{
+  "harness": "react",
+  "task": "reproduce_empirical",
+  "usage": {
+    "prompt_tokens": 313483,
+    "completion_tokens": 7340,
+    "total_tokens": 320823,
+    "calls": 17
+  },
+  "cost_cny_estimate": 0.6857,
+  "finished_at": "2026-12-27T13:49:06"
+}

@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -15,6 +16,15 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .config import PRICE_CNY_PER_M, get_llm_settings
+
+
+def _ssl_context() -> ssl.SSLContext:
+    """优先用 certifi 根证书（系统 Python 默认证书库可能不完整）。"""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:  # noqa: BLE001
+        return ssl.create_default_context()
 
 
 @dataclass
@@ -43,6 +53,7 @@ class LLMClient:
         self.model = model or s["model"]
         self.timeout = timeout
         self.max_retries = max_retries
+        self._ssl = _ssl_context()
         self.usage_totals = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "calls": 0}
         self.call_log: list[dict] = []
 
@@ -66,7 +77,7 @@ class LLMClient:
         last_err: Exception | None = None
         for attempt in range(1, self.max_retries + 1):
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                with urllib.request.urlopen(req, timeout=self.timeout, context=self._ssl) as resp:
                     return json.loads(resp.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", "ignore")[:500]

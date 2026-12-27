@@ -30,21 +30,64 @@ python3 -m venv .venv
 
 ## 二、Harness Agent
 
-（待完成：Agent 代码 + 题集 + 评测结果）
+自建小型 Codex（① 底层调用大模型 API ② harness 架构本身），**不使用** Trae / Codex / WorkBuddy 内置 agent。
 
-- **Agent 说明**：自建小型 Codex（① 大模型 API 调用层 ② harness 架构），非 Trae/Codex/WorkBuddy 内置 agent
-- **题集**：`agent/questions/`（最终 100 道，首轮 50 道）
-- **每题结构**：A 标准答案 / B ≥2 个对照 harness+LLM 的答案与评分 / C 本 Agent 答案与分数
+### 1. 代码结构
+
+| 文件 | 作用 |
+|---|---|
+| `agent/llm.py` | API 调用层：OpenAI 兼容 chat/completions，支持 DeepSeek / 智谱 GLM 等；function calling；token 统计与成本估算；key 只从 `.env` 读取，日志脱敏 |
+| `agent/tools.py` | 工具层：`list_files / read_file / write_file / grep_text / run_python`，限定工作区；参数截断保护与重复失败拦截 |
+| `agent/transcript.py` | 对话记录与 log file：每次运行输出 `transcript.jsonl`、`transcript.md`、`run.log`、`usage.json` |
+| `agent/harness_react.py` | 架构一 **ReAct**：单循环，模型自主决定工具调用；内置重复探查检测、步数预算提醒 |
+| `agent/harness_plan_execute.py` | 架构二 **Plan-Execute**：Planner 拆解步骤 → Executor 逐步执行 → Synthesizer 汇总 |
+| `agent/run_task.py` | 命令行入口（`--harness react|plan_execute`，`--selftest` 离线自测） |
+| `agent/verify_results.py` | 核对两套 harness 的复现结果与论文基准是否一致 |
+| `agent/tasks/reproduce_empirical.md` | 双 harness 复现任务书（口径写死） |
+| `agent/baselines/` | B 部分对照 harness：`B1_direct`（单轮直接问答）、`B2_rag`（检索增强单轮） |
+| `agent/questions/` | 50 道题集、逐题作答与评分脚本、结果 |
+
+### 2. 双 Harness 交叉验证（A3）
+
+两套 harness 在同一任务书下，从原始数据（`data/raw/` + `data/processed/ai_exposure.csv`）独立编写代码复现 26 项数字：
+
+| harness | 状态 | 调用次数 | tokens | 成本(元) | 核对结果 | 对话记录 |
+|---|---|---:|---:|---:|---|---|
+| ReAct | 最终 | 17 | 320,823 | 0.69 | **26/26 一致** | `logs/agent/react_reproduce_empirical_20261227_134718/` |
+| Plan-Execute | 最终 | 59 | 703,923 | 1.57 | **26/26 一致** | `logs/agent/plan_execute_reproduce_empirical_20261227_134907/` |
+
+- 核对报告：`agent/outputs/verification_report.md`；两套代码与结果：`agent/outputs/react/`、`agent/outputs/plan_execute/`。
+- **过程中的不一致与重做**：共出现 3 次结果不一致（安慰剂行业分组口径、行业缺失值标签、停牌有效交易日门槛）与 2 次 agent 行为退化失败（输出截断、重复探查），均已定位、修正口径或修 harness 后重跑至一致。详细分析见 [`paper/不一致原因分析.md`](paper/不一致原因分析.md)，失败记录保留在 `logs/agent/*_FAILED_*`。
+- **成本对照**：按课堂参照「Trae + DeepSeek API 约 10M tokens 完成」，自建 harness 完成同一复现任务仅 0.32M–0.70M tokens（0.69–1.57 元）。
+
+### 3. 测试题集（首轮 50 道，最终 100 道）
+
+- 题集：`agent/questions/题集_50题.md`（人可读）、`agent/questions/questions_50.json`（机器可读）；每题含 **A 标准答案 + 评分规则**，答案由 `build_questions.py` 从实证结果程序化生成。
+- 考查能力覆盖：数据检索、数据计算、计量理解、结果解读、事实核查、代码复现；分 A 样本与数据构造 / B 事件研究 / C 主回归与解释 / D 对比与稳健性 / E 概念与复现 五组，每组 10 题。
+- 逐题三段结构（A/B/C）结果见 `agent/questions/results/`，汇总见 `agent/questions/results/score_summary.md`：
+
+| 方法 | 总分 | 均分 | 成本(元) | 说明 |
+|---|---:|---:|---:|---|
+| B1 direct（单轮问答） | 33/250 | 0.66 | 0.056 | 无工具无检索，几乎全靠猜 |
+| B2 rag（检索增强） | 153/250 | 3.06 | 0.074 | 只能回答论文文本中出现的数字 |
+| C react（自建 Agent） | 见 score_summary | | | 可用工具查数据/跑代码 |
+| C plan_execute（自建 Agent） | 见 score_summary | | | 规划-执行-汇总 |
+
+### 4. 设计说明（加分项）
+
+- **题目逻辑**：围绕同一篇实证论文，从「数据构造 → 事件研究 → 主回归 → 稳健性 → 概念与复现」逐层递进，既考事实记忆，也考能否真正读数据、跑代码、核对口径。
+- **测试能力**：工具使用与代码执行能力（B 类对照只能答文本中出现的数字，无法算出需要从原始数据计算的题）、口径理解与数值精度、不确定时的诚实度（不会的题应说明而不是编造）。
+- **效果差异的原因**：direct 无法访问数据与文本；rag 受检索语料限制，只能回答论文正文中写明的数字，对需要从数据文件计算的题（相关系数、样本量、指数收益率等）基本得 0 分；自建 Agent 通过 `run_python` 直接读取数据计算，得分显著更高。
 
 ## 三、目录结构
 
 ```
 .
-├── paper/      # 论文正文、研究设计、图表、参考文献原文
+├── paper/      # 论文正文、研究设计、不一致原因分析、图表、参考文献原文
 ├── data/       # 公开原始数据与处理后数据
 ├── code/       # 实证分析代码（从原始数据开始）
-├── agent/      # Harness Agent 代码与题集
-├── logs/       # 抓取日志、对话记录与 log file
+├── agent/      # Harness Agent 代码、对照 harness、题集与结果
+├── logs/       # 抓取日志、Agent 完整对话记录与 log file
 └── README.md   # 本总结报告
 ```
 

@@ -1,0 +1,8 @@
+[13:34:23] [RUN] start harness=react_selftest task=mock
+[13:34:23] [user] role=user len=33
+[13:34:23] [system] role=system len=436
+[13:34:23] [assistant] role=assistant len=0
+[13:34:23] [tool] role=tool len=10
+[13:34:23] [assistant] role=assistant len=11
+[13:34:23] [final] role=assistant len=11
+[13:34:23] [USAGE] {"harness": "react_selftest", "task": "mock", "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "calls": 2}, "cost_cny_estimate": 0.0, "finished_at": "2026-12-27T13:34:23"}
