@@ -757,6 +757,53 @@ li{margin-bottom:5px;}
 </tr>
 </tbody>
 </table>
+<h3>表 A4 变量定义</h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAR[-1,1] / [-5,5] / [-10,10]</td>
+<td>窗口累计异常收益，市场模型；有效交易日不足 3 / 9 / 16 天记缺失</td>
+</tr>
+<tr>
+<td>AI 暴露度（核心口径）</td>
+<td>14 词词频 / 总字符 × 10000</td>
+</tr>
+<tr>
+<td>AI 暴露度（宽口径）</td>
+<td>22 词词频 / 总字符 × 10000</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>ln(成交额 / 换手率)，事件前一日</td>
+</tr>
+<tr>
+<td>换手率</td>
+<td>估计窗口日均</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td>估计窗口日收益标准差</td>
+</tr>
+<tr>
+<td>动量</td>
+<td>估计窗口累计收益</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td>市场模型斜率</td>
+</tr>
+<tr>
+<td>行业固定效应</td>
+<td>样本中观测 ≥ 5 的行业设虚拟变量，其余归"其他"；缺失记"未知"，参与 ≥ 5 判定</td>
+</tr>
+</tbody>
+</table>
 <h3>表 A5 分组逐日平均异常收益（对应图 1，N = 296）</h3>
 <table>
 <thead>
@@ -1010,53 +1057,6 @@ li{margin-bottom:5px;}
 <td>智能机器人</td>
 <td style="text-align: right;">8</td>
 <td>算法</td>
-</tr>
-</tbody>
-</table>
-<h3>表 A4 变量定义</h3>
-<table>
-<thead>
-<tr>
-<th>变量</th>
-<th>定义</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CAR[-1,1] / [-5,5] / [-10,10]</td>
-<td>窗口累计异常收益，市场模型；有效交易日不足 3 / 9 / 16 天记缺失</td>
-</tr>
-<tr>
-<td>AI 暴露度（核心口径）</td>
-<td>14 词词频 / 总字符 × 10000</td>
-</tr>
-<tr>
-<td>AI 暴露度（宽口径）</td>
-<td>22 词词频 / 总字符 × 10000</td>
-</tr>
-<tr>
-<td>规模</td>
-<td>ln(成交额 / 换手率)，事件前一日</td>
-</tr>
-<tr>
-<td>换手率</td>
-<td>估计窗口日均</td>
-</tr>
-<tr>
-<td>波动率</td>
-<td>估计窗口日收益标准差</td>
-</tr>
-<tr>
-<td>动量</td>
-<td>估计窗口累计收益</td>
-</tr>
-<tr>
-<td>Beta</td>
-<td>市场模型斜率</td>
-</tr>
-<tr>
-<td>行业固定效应</td>
-<td>样本中观测 ≥ 5 的行业设虚拟变量，其余归"其他"；缺失记"未知"，参与 ≥ 5 判定</td>
 </tr>
 </tbody>
 </table>
