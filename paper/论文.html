@@ -39,10 +39,10 @@ li{margin-bottom:5px;}
 <body>
 <div class="page">
 <h1>生成式 AI 冲击与企业价值——基于 GPT-4 发布的准自然实验</h1>
-<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文解析 297 份 2021 年年报（7606 万字），以 AI 关键词词频 / 总字符 × 10000 构造 A 股公司暴露度（134 家提过"人工智能"）。事件研究 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 系数 0.0215（t=3.00），高低组差 3.41 个百分点（t=4.11），[-10,10] 0.0342，核心口径 0.0232，4 个安慰剂日均不显著；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
+<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文用 297 份 2021 年年报（7606 万字）词频构造 A 股公司 AI 暴露度（134 家提过"人工智能"）。事件研究 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 系数 0.0215（t=3.00），高低组差 3.41 个百分点（t=4.11），[-10,10] 0.0342，核心口径 0.0232，4 个安慰剂日均不显著；ChatGPT 首发 -0.0000（p=0.991）。</p>
 <p><strong>关键词</strong>：生成式人工智能；GPT-4；事件研究；AI 暴露度；企业价值</p>
 <h2>一、引言</h2>
-<p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布；相隔 105 天。结果：[-5,5] 系数 0.0215（t=3.00）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 0.0342；核心口径 0.0232；4 个安慰剂日均不显著；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。文献对照见表 0，数据与模型见第三节。</p>
+<p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布。结果：[-5,5] 系数 0.0215（t=3.00）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 0.0342；核心口径 0.0232；安慰剂均不显著；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
 <h2>二、文献综述与研究假说</h2>
 <h3>（一）文献综述</h3>
 <p><strong>表 0 相关文献与本文的关系</strong></p>
@@ -108,7 +108,7 @@ li{margin-bottom:5px;}
 <p>用 Python 的 <code>pypdf</code> 逐页抽取年报文本，统计关键词出现次数，除以总字符数再乘 10000：</p>
 <div class="formula">AIExposure<sub>i</sub> = （AI 关键词出现次数<sub>i</sub> ÷ 年报总字符数<sub>i</sub>）× 10000</div>
 
-<p>核心口径 14 个技术词（见表 A1），宽口径在核心口径外再加 8 个应用层词（见表 A7）。两套口径相关系数 0.813；宽口径覆盖 208 家（&gt;0），核心口径 135 家（&gt;0）；297 份年报中提及"人工智能"134 家（45.1%）、"大模型"1 家、"ChatGPT""AIGC""生成式"各 0 家。主回归用宽口径，核心口径用于稳健性；回归前取 <span class="math">ln(1+AIExposure)</span> 并做 z-score。</p>
+<p>核心口径 14 个技术词（见表 A1），宽口径在核心口径外再加 8 个应用层词（见表 A7）。两套口径相关 0.813；宽口径覆盖 208 家、核心口径 135 家；"人工智能"134 家（45.1%），"大模型"1 家。主回归用宽口径，回归前取 ln(1+x) 并标准化。</p>
 <h3>（三）事件研究与模型设定</h3>
 <p>主事件日 2023-03-15（GPT-4 发布），对照事件日 2022-11-30（ChatGPT 发布）。</p>
 <p>市场模型：<span class="math">R_it = α_i + β_i R_mt + ε_it</span>，<span class="math">R_mt</span> 为沪深 300 指数日收益率，估计窗口 [-250,-30]，最少 120 个有效观测；GPT-4 事件估计窗口为 2022-03-04 至 2023-02-01，221 个交易日。异常收益 <span class="math">AR_it = R_it - (α̂<sub>i</sub> + β̂<sub>i</sub> R_mt)</span>，窗口内求和得 CAR。窗口 [-1,1]、[-5,5]、[-10,10] 的最少有效交易日分别为 3、9、16 天（约窗口长度的三分之二），不足记为缺失。</p>
@@ -457,7 +457,7 @@ li{margin-bottom:5px;}
 </tr>
 </tbody>
 </table>
-<p>注：4 个安慰剂事件样本合并后统一确定行业固定效应分组（观测数 ≥ 5 单独设虚拟变量）；AI 暴露度在各事件子样本内分别标准化。</p>
+<p>注：安慰剂样本合并后确定行业固定效应分组（≥ 5 单独设虚拟变量）；暴露度在各事件子样本内标准化。</p>
 <h2>六、讨论与局限</h2>
 <p>局限四条：度量上，年报词频只记"说了什么"，208 家宽口径 &gt; 0，写与做未必一致；样本上，仅 2021 年末流通市值前 300 非金融股、回归 296 家；时间上，只识别 [-10,10] 日反应；混杂上，事件日前后有其他宏观消息，行业固定效应、3 个窗口、4 个安慰剂日可缓解。</p>
 <h2>七、结论</h2>
@@ -768,7 +768,7 @@ li{margin-bottom:5px;}
 <tbody>
 <tr>
 <td>CAR[-1,1] / [-5,5] / [-10,10]</td>
-<td>窗口累计异常收益，市场模型；有效交易日不足 3 / 9 / 16 天记缺失</td>
+<td>窗口累计异常收益，市场模型；有效交易日 &lt; 3 / 9 / 16 天记缺失</td>
 </tr>
 <tr>
 <td>AI 暴露度（核心口径）</td>
@@ -800,7 +800,7 @@ li{margin-bottom:5px;}
 </tr>
 <tr>
 <td>行业固定效应</td>
-<td>样本中观测 ≥ 5 的行业设虚拟变量，其余归"其他"；缺失记"未知"，参与 ≥ 5 判定</td>
+<td>观测 ≥ 5 的行业设虚拟变量，其余"其他"；缺失记"未知"参与判定</td>
 </tr>
 </tbody>
 </table>
@@ -1057,6 +1057,227 @@ li{margin-bottom:5px;}
 <td>智能机器人</td>
 <td style="text-align: right;">8</td>
 <td>算法</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A8 回归结果汇总（18 个规格）</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>规格</th>
+<th style="text-align: right;">系数</th>
+<th style="text-align: right;">稳健标准误</th>
+<th style="text-align: right;">t 值</th>
+<th style="text-align: right;">p 值</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>基准 [-5,5]，含行业 FE</td>
+<td style="text-align: right;">0.0215</td>
+<td style="text-align: right;">0.0072</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">0.0027</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.359</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>[-5,5]，无行业 FE</td>
+<td style="text-align: right;">0.0272</td>
+<td style="text-align: right;">0.0057</td>
+<td style="text-align: right;">4.78</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.271</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>[-1,1]，含行业 FE</td>
+<td style="text-align: right;">0.0025</td>
+<td style="text-align: right;">0.0020</td>
+<td style="text-align: right;">1.28</td>
+<td style="text-align: right;">0.201</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.245</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>[-10,10]，含行业 FE</td>
+<td style="text-align: right;">0.0342</td>
+<td style="text-align: right;">0.0086</td>
+<td style="text-align: right;">3.97</td>
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.399</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>核心口径 [-5,5]，含行业 FE</td>
+<td style="text-align: right;">0.0232</td>
+<td style="text-align: right;">0.0097</td>
+<td style="text-align: right;">2.38</td>
+<td style="text-align: right;">0.0175</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.373</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>分组差（高 - 低）</td>
+<td style="text-align: right;">0.0341</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4.11</td>
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>科技行业</td>
+<td style="text-align: right;">0.0167</td>
+<td style="text-align: right;">0.0072</td>
+<td style="text-align: right;">2.32</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0.396</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>非科技行业</td>
+<td style="text-align: right;">0.0235</td>
+<td style="text-align: right;">0.0103</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">246</td>
+<td style="text-align: right;">0.249</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>大公司</td>
+<td style="text-align: right;">0.0259</td>
+<td style="text-align: right;">0.0089</td>
+<td style="text-align: right;">2.91</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">0.302</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>小公司</td>
+<td style="text-align: right;">0.0282</td>
+<td style="text-align: right;">0.0072</td>
+<td style="text-align: right;">3.95</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">0.258</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>ChatGPT 事件，含行业 FE</td>
+<td style="text-align: right;">-0.0000</td>
+<td style="text-align: right;">0.0037</td>
+<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">0.391</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>ChatGPT 事件，无行业 FE</td>
+<td style="text-align: right;">-0.0094</td>
+<td style="text-align: right;">0.0031</td>
+<td style="text-align: right;">-3.01</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">0.251</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>ChatGPT 事件 [-10,10]，含行业 FE</td>
+<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;">0.0045</td>
+<td style="text-align: right;">-0.24</td>
+<td style="text-align: right;">0.808</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">0.516</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>安慰剂 2022-06-15</td>
+<td style="text-align: right;">-0.0066</td>
+<td style="text-align: right;">0.0048</td>
+<td style="text-align: right;">-1.38</td>
+<td style="text-align: right;">0.169</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">0.325</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>安慰剂 2022-08-17</td>
+<td style="text-align: right;">-0.0074</td>
+<td style="text-align: right;">0.0045</td>
+<td style="text-align: right;">-1.64</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">0.238</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>安慰剂 2022-09-15</td>
+<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;">0.0036</td>
+<td style="text-align: right;">-0.07</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.208</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>安慰剂 2022-10-19</td>
+<td style="text-align: right;">-0.0004</td>
+<td style="text-align: right;">0.0063</td>
+<td style="text-align: right;">-0.06</td>
+<td style="text-align: right;">0.950</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">0.446</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A9 分组 CAR[-5,5] 分布（按宽口径暴露度中位数分组）</h3>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">均值</th>
+<th style="text-align: right;">标准差</th>
+<th style="text-align: right;">最小值</th>
+<th style="text-align: right;">中位数</th>
+<th style="text-align: right;">最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高暴露组</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">0.0155</td>
+<td style="text-align: right;">0.0874</td>
+<td style="text-align: right;">-0.1928</td>
+<td style="text-align: right;">0.0014</td>
+<td style="text-align: right;">0.4178</td>
+</tr>
+<tr>
+<td>低暴露组</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">-0.0187</td>
+<td style="text-align: right;">0.0506</td>
+<td style="text-align: right;">-0.1898</td>
+<td style="text-align: right;">-0.0139</td>
+<td style="text-align: right;">0.2503</td>
 </tr>
 </tbody>
 </table>
