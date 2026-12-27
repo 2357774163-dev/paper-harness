@@ -49,6 +49,7 @@ def judge(llm: LLMClient, q: dict, answer: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", nargs="+", required=True)
+    ap.add_argument("--force", action="store_true", help="忽略已有评分文件，重新评分")
     args = ap.parse_args()
     qs = {q["id"]: q for q in json.loads((QDIR / "questions_50.json").read_text(encoding="utf-8"))}
     llm = LLMClient()
@@ -59,6 +60,18 @@ def main() -> int:
             print(f"跳过 {method}：未找到 {fp}")
             continue
         payload = json.loads(fp.read_text(encoding="utf-8"))
+        cached = RES / f"{method}_scored.json"
+        if cached.exists() and not args.force and len(json.loads(cached.read_text(encoding="utf-8")).get("records", [])) == len(payload["records"]):
+            out = json.loads(cached.read_text(encoding="utf-8"))
+            # 用逐题 usage 重算成本（跨多次运行累计更准确）
+            out["cost_cny_estimate"] = round(sum(
+                r.get("usage", {}).get("prompt_tokens", 0) / 1e6 * 2.0
+                + r.get("usage", {}).get("completion_tokens", 0) / 1e6 * 8.0
+                for r in out["records"]), 4)
+            out["total_tokens"] = sum(r.get("usage", {}).get("total_tokens", 0) for r in out["records"])
+            summary_rows.append(out)
+            print(f"{method}: 复用已有评分 {out['total']}/{out['max']}（均分 {out['mean']}）成本≈{out['cost_cny_estimate']} 元")
+            continue
         scored = []
         for rec in payload["records"]:
             q = qs[rec["id"]]
@@ -80,11 +93,12 @@ def main() -> int:
         print(f"{method}: {total}/{full}（均分 {out['mean']}）成本≈{out['cost_cny_estimate']} 元")
 
     lines = ["# 50 题评分汇总\n",
-             "| 方法 | 总分 | 均分 | 成本(元) | " + " | ".join(next(iter(summary_rows))["by_category"]) + " |",
-             "|---|---:|---:|---:|" + "---:|" * len(next(iter(summary_rows))["by_category"])]
+             "| 方法 | 总分 | 均分 | tokens | 成本(元) | " + " | ".join(next(iter(summary_rows))["by_category"]) + " |",
+             "|---|---:|---:|---:|---:|" + "---:|" * len(next(iter(summary_rows))["by_category"])]
     for o in summary_rows:
         cats = " | ".join(str(o["by_category"].get(c, "")) for c in next(iter(summary_rows))["by_category"])
-        lines.append(f"| {o['method']} | {o['total']}/{o['max']} | {o['mean']} | {o['cost_cny_estimate']} | {cats} |")
+        lines.append(f"| {o['method']} | {o['total']}/{o['max']} | {o['mean']} | {o.get('total_tokens', '')} | "
+                     f"{o['cost_cny_estimate']} | {cats} |")
     (RES / "score_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\n汇总已写入 {RES / 'score_summary.md'}")
     return 0

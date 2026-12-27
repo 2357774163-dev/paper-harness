@@ -1,5 +1,4 @@
 import pandas as pd
-df = pd.read_csv('data/processed/ai_exposure.csv')
-print(df.shape)
-print(df['status'].value_counts(dropna=False))
-print(df.columns.tolist())
+df = pd.read_csv('data/processed/event_study_placebo.csv')
+print(df.groupby('event_date')['car_m5p5'].apply(lambda s: s.notna().sum()))
+print(df.groupby('event_date').size())

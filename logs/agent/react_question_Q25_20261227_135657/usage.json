@@ -1,0 +1,12 @@
+{
+  "harness": "react",
+  "task": "question_Q25",
+  "usage": {
+    "prompt_tokens": 1495748,
+    "completion_tokens": 26468,
+    "total_tokens": 1522216,
+    "calls": 173
+  },
+  "cost_cny_estimate": 3.2032,
+  "finished_at": "2026-12-27T13:57:04"
+}

@@ -1,0 +1,12 @@
+{
+  "harness": "plan_execute",
+  "task": "question_Q33",
+  "usage": {
+    "prompt_tokens": 1003145,
+    "completion_tokens": 48125,
+    "total_tokens": 1051270,
+    "calls": 211
+  },
+  "cost_cny_estimate": 2.3913,
+  "finished_at": "2026-12-27T14:13:18"
+}

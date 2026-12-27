@@ -1,7 +1,8 @@
-import pandas as pd
-df = pd.read_csv('data/processed/ai_exposure.csv')
-ok = df[df['status']=='ok']
-print('total rows', len(df), 'ok', len(ok))
-for kw in ['kw_人工智能','kw_大模型','kw_ChatGPT','kw_生成式','kw_AIGC','kw_大语言模型']:
-    n = (ok[kw]>0).sum()
-    print(kw, n, round(n/len(ok)*100,2), 'total mentions', int(ok[kw].sum()))
+
+import re
+for f in ['code/02_event_study.py','code/03_ai_exposure.py','code/04_regression.py','code/05_descriptive_and_figures.py']:
+    s=open(f).read()
+    print('='*25,f)
+    for line in s.split('\n'):
+        if re.search(r'read_csv|to_csv|open\(|read_text|write_text|savefig|glob|exists', line):
+            print('  ',line.strip())

@@ -1,13 +1,10 @@
-
-import pandas as pd, gzip
-with gzip.open('data/raw/stock_daily.csv.gz','rt') as f:
-    for i in range(6):
-        print(f.readline().rstrip())
-df = pd.read_csv('data/raw/stock_daily.csv.gz', nrows=200000)
-print(df.columns.tolist())
-print(df.dtypes.to_dict())
-print(df.head(8).to_string())
-print('nrows sample', len(df))
-print('nulls', df.isna().sum().to_dict())
-print('date range', df['date'].min(), df['date'].max())
-print('n symbols', df['symbol'].nunique() if 'symbol' in df else 'NA')
+import pandas as pd
+idx = pd.read_csv('data/raw/index_000300.csv', parse_dates=['date']).sort_values('date').reset_index(drop=True)
+idx['rm'] = idx['close'].pct_change()
+for d in ['2023-03-15','2022-11-30']:
+    sub = idx[idx['date']==d]
+    print(d, sub[['date','close','rm']].to_string(index=False))
+    if len(sub)==0:
+        print('missing; nearby:')
+        print(idx[(idx['date']>=pd.Timestamp(d)-pd.Timedelta(days=5))&(idx['date']<=pd.Timestamp(d)+pd.Timedelta(days=5))][['date','close','rm']].to_string(index=False))
+print(idx['date'].min(), idx['date'].max())

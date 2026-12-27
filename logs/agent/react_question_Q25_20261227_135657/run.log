@@ -1,0 +1,22 @@
+[13:56:57] [RUN] start harness=react task=question_Q25
+[13:56:57] [user] role=user len=153
+[13:56:57] [system] role=system len=584
+[13:56:58] [assistant] role=assistant len=15
+[13:56:58] [tool] role=tool len=12524
+[13:56:59] [assistant] role=assistant len=0
+[13:56:59] [tool] role=tool len=4836
+[13:56:59] [tool] role=tool len=324
+[13:57:00] [assistant] role=assistant len=0
+[13:57:00] [tool] role=tool len=1190
+[13:57:00] [tool] role=tool len=206
+[13:57:01] [assistant] role=assistant len=0
+[13:57:01] [tool] role=tool len=1434
+[13:57:01] [tool] role=tool len=2542
+[13:57:02] [assistant] role=assistant len=0
+[13:57:02] [tool] role=tool len=1420
+[13:57:03] [assistant] role=assistant len=0
+[13:57:03] [tool] role=tool len=6703
+[13:57:03] [intervention] role=system len=61
+[13:57:04] [assistant] role=assistant len=381
+[13:57:04] [final] role=assistant len=381
+[13:57:04] [USAGE] {"harness": "react", "task": "question_Q25", "usage": {"prompt_tokens": 1495748, "completion_tokens": 26468, "total_tokens": 1522216, "calls": 173}, "cost_cny_estimate": 3.2032, "finished_at": "2026-12-27T13:57:04"}

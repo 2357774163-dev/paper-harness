@@ -1,10 +1,5 @@
 import pandas as pd
-df = pd.read_csv('data/processed/ai_exposure.csv')
-ok = df[df['status']=='ok']
-print(ok[ok['kw_大模型']>0][['code','name','kw_大模型','kw_人工智能','ai_core_count']].to_string())
-print('---')
-print('status counts:'); print(df['status'].value_counts())
-print('---')
-# check any mention of chatgpt anywhere in core counts
-print('rows with ai_core_count>0:', (ok['ai_core_count']>0).sum())
-print('rows with kw_人工智能>0:', (ok['kw_人工智能']>0).sum())
+df = pd.read_csv('data/processed/event_study_placebo.csv')
+print(df.columns.tolist())
+print(df.head(3))
+print(df.groupby('event_date')['car_m5_p5'].apply(lambda s: s.notna().sum()) if 'car_m5_p5' in df.columns else df.groupby(df.columns[1]).size())

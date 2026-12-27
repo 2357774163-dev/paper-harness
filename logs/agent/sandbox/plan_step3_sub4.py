@@ -1,4 +1,5 @@
-import subprocess
-r = subprocess.run(["python", "agent/outputs/plan_execute/step3_car.py"], capture_output=True, text=True)
-print(r.stdout[-6000:])
-print("STDERR:", r.stderr[-3000:])
+import pandas as pd, numpy as np
+d = pd.read_csv("data/processed/event_study_gpt4.csv")
+r = pd.read_csv("data/processed/regression_results.csv")
+print(r.columns.tolist())
+print(r.head(20).to_string())

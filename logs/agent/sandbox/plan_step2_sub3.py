@@ -1,10 +1,6 @@
 import pandas as pd
-ai = pd.read_csv('data/processed/ai_exposure.csv')
-print(ai[ai['ai_exposure_broad'].isna()][['symbol','name','status','ai_exposure_broad']].to_string())
-print(ai['symbol'].head(10).tolist())
-sl = pd.read_csv('data/raw/stock_list.csv', dtype={'code':str})
-print('list_date > 2021-09-01 count:', (sl['list_date']>'2021-09-01').sum())
-print(sl['list_date'].sort_values().tail(5).tolist())
-# check ST in ai names
-print('ST in ai names:', ai['name'].str.contains('ST').sum())
-print(ai[ai['name'].str.contains('ST')][['symbol','name']].to_string())
+c = pd.read_csv("data/processed/table_correlation.csv", index_col=0)
+print(c.round(3).to_string())
+print()
+print("CAR[-5,5] vs 宽口径:", c.loc["CAR[-5,5]","AI暴露度-宽口径(每万字)"])
+print("CAR[-5,5] vs 核心:", c.loc["CAR[-5,5]","AI暴露度-核心(每万字)"])

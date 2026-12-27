@@ -1,3 +1,4 @@
 import pandas as pd
-d = pd.read_csv('data/raw/stock_daily.csv.gz', nrows=5)
-print(d.columns.tolist()); print(d.head().to_string())
+df = pd.read_csv('data/processed/regression_results.csv')
+print(df.columns.tolist())
+print(df[df.iloc[:,0].astype(str).str.contains('placebo', case=False)].to_string())

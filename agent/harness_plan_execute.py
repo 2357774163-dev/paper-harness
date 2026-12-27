@@ -14,10 +14,11 @@ from .llm import LLMClient
 from .tools import TOOL_SCHEMAS, handle_tool_call
 from .transcript import Transcript
 
-PLANNER_PROMPT = """你是一名实证研究项目的规划者。请把用户的实证任务拆解为 4–8 个可执行步骤。
+PLANNER_PROMPT = """你是一名实证研究项目的规划者。请把用户的实证任务拆解为 2–6 个可执行步骤
+（简单问答 1–2 步即可；复杂复现任务 4–6 步）。
 只输出一个 JSON 对象，格式：
 {"steps": [{"title": "步骤标题", "goal": "这一步要做什么、用哪些文件、产出什么"}]}
-要求：步骤按依赖顺序排列；第一步必须是查看工作区/数据结构；最后一步必须包含写出结果文件与核对关键数字。"""
+要求：步骤按依赖顺序排列；复现类任务第一步必须查看工作区/数据结构，最后一步包含写出结果文件与核对关键数字。"""
 
 EXECUTOR_PROMPT = """你是一名严谨的金融计量研究助手，正在执行多步计划中的某一步。
 可用工具：list_files / read_file / write_file / grep_text / run_python。

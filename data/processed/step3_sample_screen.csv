@@ -1,0 +1,12 @@
+﻿step,n,note
+0. event_study_gpt4.csv 原始行数,3677,列数=20
+1. car_m5p5 非缺失,3673,
+2. ai_exposure.csv 原始行数,300,"status 分布={'ok': 297, 'no_report': 2, 'parse_failed:LimitReachedError': 1}"
+3. ai_exposure status=='ok',297,
+4. industry_map.csv 行数,2976,
+5. 事件样本 ∩ ai_exposure(ok) 内连接,297,
+6. 左连接 industry_map,297,行业缺失=55
+7. dropna(controls + ai_z + ai_broad_z),296,
+8. 行业 FE 分组后（>=5 单独，其余'其他'）,296,"独立行业组数=21, 其他组观测=40"
+"9. 主回归最终样本（dep=car_m5p5, key=ai_broad_z）",296,
+10. 设计矩阵列数（key+5控制+行业虚拟+常数）,28,行业虚拟变量数=21

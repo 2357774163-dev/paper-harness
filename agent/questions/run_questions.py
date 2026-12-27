@@ -42,6 +42,8 @@ def main() -> int:
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--max-steps", type=int, default=8)
+    ap.add_argument("--plan-steps", type=int, default=3, help="plan_execute 每题的规划步数上限")
+    ap.add_argument("--substeps", type=int, default=4, help="plan_execute 每步子循环上限")
     args = ap.parse_args()
 
     RES.mkdir(parents=True, exist_ok=True)
@@ -81,7 +83,7 @@ def main() -> int:
                 transcript_dir = str(t.dir)
             else:
                 t = Transcript("plan_execute", f"question_{qid}")
-                ans = PlanExecuteHarness(llm, t, max_steps=4, max_substeps=6).run(
+                ans = PlanExecuteHarness(llm, t, max_steps=args.plan_steps, max_substeps=args.substeps).run(
                     TASK_TMPL.format(question=q["question"]), f"question_{qid}")["final"]
                 transcript_dir = str(t.dir)
         except Exception as e:  # noqa: BLE001
