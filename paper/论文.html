@@ -39,15 +39,15 @@ li{margin-bottom:5px;}
 <body>
 <div class="page">
 <h1>生成式 AI 冲击与企业价值——基于 GPT-4 发布的准自然实验</h1>
-<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文用 2021 年 300 份年报 PDF 构造 A 股公司 AI 暴露度（关键词词频 / 总字符 × 10000），做事件研究，回归 296 家。控制公司特征与行业固定效应：[-5,5] 窗口暴露度系数 0.0215（t=3.00，p=0.0027），每标准差 2.15 个百分点；高低组差 3.41 个百分点（t=4.11）；[-10,10] 窗口 0.0342；核心口径 0.0232；4 个安慰剂日均不显著。ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
+<p><strong>摘要</strong>：2023-03-15 GPT-4 发布。本文解析 297 份 2021 年年报（合计 7606 万字，最长 516 页），构造 A 股公司 AI 暴露度（词频 / 总字符 × 10000）：134 家提过"人工智能"（776 次），1 家提过"大模型"。事件研究回归 296 家，控制 5 个公司特征与行业固定效应：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 窗口 0.0342；核心口径 0.0232；4 个安慰剂日均不显著。ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
 <p><strong>关键词</strong>：生成式人工智能；GPT-4；事件研究；AI 暴露度；企业价值</p>
 <h2>一、引言</h2>
 <p>事件：2022-11-30 ChatGPT 上线；2023-03-15 GPT-4 发布；相隔 105 天；均来自海外单一公司，A 股 3678 家上市公司事前无法影响。</p>
-<p>推断：赋能（大模型接入研发、客服、营销，人力成本下降，估值上升）与替代（原有业务被复制，壁垒变薄，估值下降）方向相反；2021 年年报中 297 份里仅 1 家写过"大模型"、0 家写过"ChatGPT"，事前文本无法分辨两种推断。</p>
-<p>数据：行情为 3678 只 A 股日线（后复权收盘价、成交额、换手率）与沪深 300 指数，区间 2021-09-01 至 2023-04-28；行业分类 49 个行业、2976 只股票；年报文本为巨潮资讯网 2021 年年度报告 PDF，按 2021 年末流通市值取前 300 只非金融股，2 家无年报、1 家解析失败，余 297 家。</p>
-<p>指标：AI 关键词次数 / 年报总字符数 × 10000；核心口径 14 词，宽口径 22 词，相关系数 0.813；297 份年报中 134 家提及"人工智能"（45.1%），宽口径大于 0 的 208 家，最大值 11.19；回归前取 ln(1+x) 再标准化。</p>
+<p>推断：赋能（大模型接入研发、客服、营销，人力成本下降，估值上升）与替代（原有业务被复制，壁垒变薄，估值下降）方向相反；2021 年年报中 297 份里 1 家写过"大模型"（3 次）、0 家写过"ChatGPT"，事前文本无法分辨两种推断。</p>
+<p>数据：行情为 3678 只 A 股日线（后复权收盘价、成交额、换手率）与沪深 300 指数，区间 2021-09-01 至 2023-04-28；行业分类 49 个行业、2976 只股票；年报取 2021 年末流通市值前 300 只非金融股，sh600754、sh603816 无年报，sz300363 解析超限（LimitReachedError），剩 297 份，合计 76062948 字，平均 250.7 页，最长 516 页（sh600039），最短 26 页（sh601225）。</p>
+<p>指标：AI 关键词次数 / 年报总字符数 × 10000；核心口径 14 词，宽口径 22 词，相关系数 0.813；"人工智能" 776 次 / 134 家，"机器学习" 20 次 / 12 家，"深度学习" 33 次 / 17 家，"知识图谱" 25 次 / 13 家，"预训练模型" 2 次 / 2 家；宽口径前三为 sz002230（11.19）、sz002236（11.10）、sz002415（7.80）；回归前取 ln(1+x) 再标准化。</p>
 <p>模型：市场模型估计窗口 [-250,-30]，GPT-4 事件对应 2022-03-04 至 2023-02-01，221 个交易日；窗口 [-1,1]、[-5,5]、[-10,10]，最少有效交易日 3、9、16 天；回归样本 296 家，控制变量 5 个，行业固定效应，HC1 稳健标准误。</p>
-<p>结果：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027，R²=0.359）；高、低暴露组差 3.41 个百分点（t=4.11，p=0.0001）；[-10,10] 窗口 0.0342（p=0.0001）；核心口径 0.0232（p=0.0175）；4 个安慰剂日 p 值 0.169–0.950。</p>
+<p>结果：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027，R²=0.359）；高、低暴露组各 148 家，均值 0.0155 与 -0.0187，差 0.0341（t=4.11，p=0.0001）；[-10,10] 窗口 0.0342（p=0.0001）；核心口径 0.0232（p=0.0175）；4 个安慰剂日 p 值 0.169、0.102、0.943、0.950。</p>
 <p>对照：ChatGPT 事件含行业固定效应系数 -0.0000（p=0.991，N=295），不含 -0.0094（p=0.003）。同一批公司、同一个指标，两次事件结果相反。</p>
 <p>文献：劳动支四项（Acemoglu et al., 2022；Felten et al., 2023；Eloundou et al., 2023；Peng et al., 2023），测量单位为岗位或任务；资本支两项（吴非等，2021；袁淳等，2021），以年报词频或分工为解释变量；外生事件下企业层面 AI 暴露度与股票定价的 A 股证据未见。明细见第二节表 0。</p>
 <p>本文补三处。数据：300 份年报逐份解析，两套关键词口径，原始文件与解析日志在仓库。设计：同一指标套 2022-11-30 与 2023-03-15 两个事件，含行业固定效应系数分别为 -0.0000 与 0.0215。复现：行情、行业、年报全部公开，代码从原始文件跑到表 2 至表 5，两套独立 harness 各跑一遍，26 项数字一致。</p>
@@ -105,7 +105,7 @@ li{margin-bottom:5px;}
 </table>
 <p>劳动支四项的观测单位为岗位或任务，未涉及企业估值；资本支两项的共同前提是年报词频能刻画企业技术特征并被市场定价，本文沿用该前提，解释变量由"数字化转型"换为"生成式 AI 暴露度"。空白：生成式 AI 为通用目的技术，覆盖面大于数字化，外生事件下检验企业层面 AI 暴露度与 CAR 关系的 A 股研究未见。</p>
 <h3>（二）研究假说</h3>
-<p>两类推断方向相反：赋能渠道，暴露度高的企业把大模型嵌入研发、生产、营销、管理，边际成本下降，估值上升；替代渠道，暴露度高的企业现有业务更易被复制，壁垒下降，估值下降。能力差异：ChatGPT（2022-11-30）展示对话与文本生成；GPT-4（2023-03-15）在推理、多模态、上下文长度上提升，商业化路径更清晰。据此提出：</p>
+<p>两类推断方向相反：赋能渠道，暴露度高的企业把大模型嵌入研发、生产、营销、管理，边际成本下降，估值上升；替代渠道，暴露度高的企业现有业务更易被复制，壁垒下降，估值下降。能力差异：ChatGPT（2022-11-30）展示对话与文本生成；GPT-4（2023-03-15）在推理、多模态、上下文长度上提升，商业化路径更清晰。297 份年报中宽口径大于 0 的 208 家、核心口径大于 0 的 135 家，若市场按年报文本区分，H1 应成立。据此提出：</p>
 <p><strong>H1（赋能假说）</strong>：GPT-4 发布后，AI 暴露度越高的公司，事件窗口内累计异常收益（CAR）越高。</p>
 <p><strong>H2（首次冲击的行业层面定价）</strong>：ChatGPT 首次发布时，市场对生成式 AI 的定价主要体现在行业层面；控制行业固定效应后，企业层面 AI 暴露度对 CAR 无显著解释力。</p>
 <p><strong>H3（异质性）</strong>：AI 暴露度的定价效应在不同行业属性与不同规模的公司中均存在。</p>
@@ -469,7 +469,7 @@ li{margin-bottom:5px;}
 <p>注：4 个安慰剂事件样本合并后统一确定行业固定效应分组（观测数 ≥ 5 的行业单独设虚拟变量）；AI 暴露度在每个事件子样本内分别标准化。</p>
 <h2>六、讨论与局限</h2>
 <p>结果汇总：[-5,5] 0.0215（t=3.00，p=0.0027）；[-10,10] 0.0342（p=0.0001）；核心口径 0.0232（p=0.0175）；高低组差 3.41 个百分点（t=4.11）；安慰剂 4 日 p 值 0.169、0.102、0.943、0.950；ChatGPT 含行业固定效应 -0.0000（p=0.991）、不含 -0.0094（p=0.003）。方向、显著性、安慰剂三项均指向赋能渠道，定价发生在行业内部。</p>
-<p>解释：宽口径大于 0 的 208 家公司，2021 年年报写过 AI，在 GPT-4 事件中获 2.15 个百分点/标准差的定价差异；ChatGPT 发布时同一指标无企业层面解释力（p=0.991）；297 份年报中 134 家写过"人工智能"（45.1%）。</p>
+<p>解释：宽口径大于 0 的 208 家、核心口径大于 0 的 135 家（2021 年年报），在 GPT-4 事件中对应 2.15 个百分点/标准差的定价差异；ChatGPT 事件同一指标含行业固定效应 -0.0000（p=0.991），无企业层面解释力；297 份年报中 134 家写过"人工智能"（776 次，45.1%）。</p>
 <p>局限四条。其一，度量：年报词频记录"说了什么"，297 份年报中 208 家宽口径大于 0，写与做未必一致，接入专利、招聘、研发数据可改进。其二，样本：仅 2021 年末流通市值前 300 的非金融股，回归 296 家，中小市值公司不在其中。其三，时间：事件研究只识别 [-10,10] 日市场反应，长期绩效未检验。其四，混杂：2023-03-15 前后存在其他宏观消息，行业固定效应、3 个窗口、4 个安慰剂日可缓解但不能排除。</p>
 <h2>七、结论</h2>
 <p>本文用 GPT-4 发布（2023-03-15）做外生冲击，以 2021 年年报词频构造 296 家 A 股公司的 AI 暴露度，检验事件窗口异常收益。[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027），每标准差 2.15 个百分点；高、低暴露组差 3.41 个百分点（t=4.11，p=0.0001）；[-10,10] 窗口 0.0342（p=0.0001），核心口径 0.0232（p=0.0175）；科技与非科技、大与小规模四组系数 0.0167–0.0282，p 值 0.021、0.022、0.004、&lt;0.001；4 个安慰剂日 p 值 0.169–0.950；ChatGPT 首发含行业固定效应 -0.0000（p=0.991），不含 -0.0094（p=0.003）。</p>
@@ -482,7 +482,302 @@ li{margin-bottom:5px;}
 <li>吴非, 胡慧芷, 林慧妍, 任晓怡. (2021). 企业数字化转型与资本市场表现——来自股票流动性的经验证据. <em>管理世界</em>, 37(7), 130–144.</li>
 <li>袁淳, 肖土盛, 耿春晓, 盛誉. (2021). 数字化转型与企业分工：专业化还是纵向一体化. <em>中国工业经济</em>, (9), 137–155.</li>
 </ol>
-<h2>附录：变量定义</h2>
+<h2>附录</h2>
+<h3>表 A1 核心关键词词频（297 份 2021 年年报）</h3>
+<table>
+<thead>
+<tr>
+<th>关键词</th>
+<th style="text-align: right;">出现次数</th>
+<th style="text-align: right;">提及公司数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工智能</td>
+<td style="text-align: right;">776</td>
+<td style="text-align: right;">134</td>
+</tr>
+<tr>
+<td>大模型</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>大语言模型</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>机器学习</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>深度学习</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>神经网络</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>自然语言处理</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>计算机视觉</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>语音识别</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>知识图谱</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>生成式</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>AIGC</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>预训练模型</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A2 样本筛选流程</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>说明</th>
+<th style="text-align: right;">剩余样本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>event_study_gpt4.csv 原始行数</td>
+<td style="text-align: right;">3677</td>
+</tr>
+<tr>
+<td>2</td>
+<td>car_m5p5 非缺失</td>
+<td style="text-align: right;">3673</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ai_exposure.csv 原始行数（2021 年末流通市值前 300 非金融股）</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>4</td>
+<td>status == ok（剔除 2 家无年报、1 家 LimitReachedError）</td>
+<td style="text-align: right;">297</td>
+</tr>
+<tr>
+<td>5</td>
+<td>industry_map.csv 行数</td>
+<td style="text-align: right;">2976</td>
+</tr>
+<tr>
+<td>6</td>
+<td>事件样本 ∩ ai_exposure（内连接）</td>
+<td style="text-align: right;">297</td>
+</tr>
+<tr>
+<td>7</td>
+<td>左连接 industry_map（行业缺失 55 家，记"未知"）</td>
+<td style="text-align: right;">297</td>
+</tr>
+<tr>
+<td>8</td>
+<td>dropna（5 个控制变量 + 两个暴露度指标）</td>
+<td style="text-align: right;">296</td>
+</tr>
+<tr>
+<td>9</td>
+<td>行业固定效应分组（≥ 5 单独成组 21 个，"其他"组 40 家）</td>
+<td style="text-align: right;">296</td>
+</tr>
+<tr>
+<td>10</td>
+<td>主回归最终样本</td>
+<td style="text-align: right;">296</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A3 主要变量相关系数（N = 296）</h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">CAR[-1,1]</th>
+<th style="text-align: right;">CAR[-5,5]</th>
+<th style="text-align: right;">CAR[-10,10]</th>
+<th style="text-align: right;">AI 核心</th>
+<th style="text-align: right;">AI 宽口径</th>
+<th style="text-align: right;">规模</th>
+<th style="text-align: right;">换手率</th>
+<th style="text-align: right;">波动率</th>
+<th style="text-align: right;">动量</th>
+<th style="text-align: right;">Beta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAR[-1,1]</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.524</td>
+<td style="text-align: right;">0.428</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">-0.015</td>
+<td style="text-align: right;">-0.158</td>
+<td style="text-align: right;">-0.250</td>
+<td style="text-align: right;">-0.188</td>
+<td style="text-align: right;">-0.101</td>
+</tr>
+<tr>
+<td>CAR[-5,5]</td>
+<td style="text-align: right;">0.524</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.844</td>
+<td style="text-align: right;">0.292</td>
+<td style="text-align: right;">0.340</td>
+<td style="text-align: right;">-0.040</td>
+<td style="text-align: right;">-0.098</td>
+<td style="text-align: right;">-0.230</td>
+<td style="text-align: right;">-0.277</td>
+<td style="text-align: right;">-0.052</td>
+</tr>
+<tr>
+<td>CAR[-10,10]</td>
+<td style="text-align: right;">0.428</td>
+<td style="text-align: right;">0.844</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.394</td>
+<td style="text-align: right;">0.401</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">-0.142</td>
+<td style="text-align: right;">-0.284</td>
+<td style="text-align: right;">-0.224</td>
+<td style="text-align: right;">-0.090</td>
+</tr>
+<tr>
+<td>AI 核心</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">0.292</td>
+<td style="text-align: right;">0.394</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.813</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">-0.012</td>
+<td style="text-align: right;">-0.010</td>
+<td style="text-align: right;">-0.033</td>
+<td style="text-align: right;">0.044</td>
+</tr>
+<tr>
+<td>AI 宽口径</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.340</td>
+<td style="text-align: right;">0.401</td>
+<td style="text-align: right;">0.813</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">-0.088</td>
+<td style="text-align: right;">0.081</td>
+</tr>
+<tr>
+<td>规模</td>
+<td style="text-align: right;">-0.015</td>
+<td style="text-align: right;">-0.040</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">-0.350</td>
+<td style="text-align: right;">-0.254</td>
+<td style="text-align: right;">0.212</td>
+<td style="text-align: right;">-0.091</td>
+</tr>
+<tr>
+<td>换手率</td>
+<td style="text-align: right;">-0.158</td>
+<td style="text-align: right;">-0.098</td>
+<td style="text-align: right;">-0.142</td>
+<td style="text-align: right;">-0.012</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">-0.350</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">-0.127</td>
+<td style="text-align: right;">0.505</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td style="text-align: right;">-0.250</td>
+<td style="text-align: right;">-0.230</td>
+<td style="text-align: right;">-0.284</td>
+<td style="text-align: right;">-0.010</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">-0.254</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">0.696</td>
+</tr>
+<tr>
+<td>动量</td>
+<td style="text-align: right;">-0.188</td>
+<td style="text-align: right;">-0.277</td>
+<td style="text-align: right;">-0.224</td>
+<td style="text-align: right;">-0.033</td>
+<td style="text-align: right;">-0.088</td>
+<td style="text-align: right;">0.212</td>
+<td style="text-align: right;">-0.127</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">-0.098</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td style="text-align: right;">-0.101</td>
+<td style="text-align: right;">-0.052</td>
+<td style="text-align: right;">-0.090</td>
+<td style="text-align: right;">0.044</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">-0.091</td>
+<td style="text-align: right;">0.505</td>
+<td style="text-align: right;">0.696</td>
+<td style="text-align: right;">-0.098</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A4 变量定义</h3>
 <table>
 <thead>
 <tr>
