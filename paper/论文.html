@@ -457,11 +457,11 @@ li{margin-bottom:5px;}
 </tr>
 </tbody>
 </table>
-<p>注：安慰剂样本合并后确定行业固定效应分组（≥ 5 单独设虚拟变量）；暴露度在各事件子样本内标准化。</p>
+<p>注：安慰剂样本合并后确定行业分组；暴露度在各子样本内标准化。</p>
 <h2>六、讨论与局限</h2>
 <p>局限四条：度量上，年报词频只记"说了什么"，208 家宽口径 &gt; 0，写与做未必一致；样本上，仅 2021 年末流通市值前 300 非金融股、回归 296 家；时间上，只识别 [-10,10] 日反应；混杂上，事件日前后有其他宏观消息，行业固定效应、3 个窗口、4 个安慰剂日可缓解。</p>
 <h2>七、结论</h2>
-<p>本文用 GPT-4 发布（2023-03-15）做外生冲击，以 2021 年年报词频构造 296 家 A 股公司的 AI 暴露度：[-5,5] 窗口系数 0.0215（t=3.00，p=0.0027）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 0.0342；核心口径 0.0232；四组异质性系数 0.0167–0.0282；4 个安慰剂日 p 值 0.169–0.950；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
+<p>本文用 GPT-4 发布（2023-03-15）做外生冲击，以 2021 年年报词频构造 296 家 A 股公司的 AI 暴露度：[-5,5] 窗口系数 0.0215（t=3.00）；高低组差 3.41 个百分点（t=4.11）；[-10,10] 0.0342；核心口径 0.0232；4 个安慰剂日 p 值 0.169–0.950；ChatGPT 首发含行业固定效应 -0.0000（p=0.991）。</p>
 <h2>附录</h2>
 <h3>表 A1 核心关键词词频（297 份 2021 年年报）</h3>
 <table>
@@ -1316,6 +1316,146 @@ li{margin-bottom:5px;}
 </tbody>
 </table>
 <p>注：单位每万字词频；297 份年报中提及"人工智能"134 家（45.1%）、"大模型"1 家、"ChatGPT""AIGC""生成式"各 0 家。</p>
+<h3>表 A11 高/低暴露组主要变量均值（N = 296，各 148 家）</h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">低暴露组</th>
+<th style="text-align: right;">高暴露组</th>
+<th style="text-align: right;">差（高 - 低）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规模</td>
+<td style="text-align: right;">24.9683</td>
+<td style="text-align: right;">24.8848</td>
+<td style="text-align: right;">-0.0835</td>
+</tr>
+<tr>
+<td>换手率</td>
+<td style="text-align: right;">0.0101</td>
+<td style="text-align: right;">0.0112</td>
+<td style="text-align: right;">0.0011</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td style="text-align: right;">0.0231</td>
+<td style="text-align: right;">0.0253</td>
+<td style="text-align: right;">0.0022</td>
+</tr>
+<tr>
+<td>动量</td>
+<td style="text-align: right;">-0.0436</td>
+<td style="text-align: right;">-0.0498</td>
+<td style="text-align: right;">-0.0062</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td style="text-align: right;">0.9022</td>
+<td style="text-align: right;">0.9701</td>
+<td style="text-align: right;">0.0679</td>
+</tr>
+<tr>
+<td>CAR[-1,1]</td>
+<td style="text-align: right;">-0.0036</td>
+<td style="text-align: right;">-0.0023</td>
+<td style="text-align: right;">0.0013</td>
+</tr>
+<tr>
+<td>CAR[-5,5]</td>
+<td style="text-align: right;">-0.0187</td>
+<td style="text-align: right;">0.0155</td>
+<td style="text-align: right;">0.0342</td>
+</tr>
+<tr>
+<td>CAR[-10,10]</td>
+<td style="text-align: right;">-0.0282</td>
+<td style="text-align: right;">0.0132</td>
+<td style="text-align: right;">0.0414</td>
+</tr>
+</tbody>
+</table>
+<h3>表 A12 宽口径暴露度（ln(1+x)）与主要变量的相关系数（N = 296）</h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th style="text-align: right;">相关系数</th>
+<th style="text-align: right;">p 值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAR[-5,5]</td>
+<td style="text-align: right;">0.379</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+<tr>
+<td>CAR[-10,10]</td>
+<td style="text-align: right;">0.417</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+<tr>
+<td>规模</td>
+<td style="text-align: right;">-0.034</td>
+<td style="text-align: right;">0.562</td>
+</tr>
+<tr>
+<td>换手率</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.717</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.256</td>
+</tr>
+<tr>
+<td>动量</td>
+<td style="text-align: right;">-0.070</td>
+<td style="text-align: right;">0.230</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td style="text-align: right;">0.113</td>
+<td style="text-align: right;">0.053</td>
+</tr>
+</tbody>
+</table>
+<p>注：暴露度取 ln(1+x) 后计算；表 A3 为原始水平值的相关系数。p 值为双侧检验。</p>
+<h3>表 A13 事件日与估计窗口</h3>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>事件日</th>
+<th>估计窗口</th>
+<th>交易日数</th>
+<th style="text-align: right;">最少有效观测</th>
+<th style="text-align: right;">实际 n_est 范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主事件 GPT-4 发布</td>
+<td>2023-03-15</td>
+<td>2022-03-04 至 2023-02-01</td>
+<td>221</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">208–221</td>
+</tr>
+<tr>
+<td>对照事件 ChatGPT 发布</td>
+<td>2022-11-30</td>
+<td>2021-11-19 至 2022-10-19</td>
+<td>221</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">208–221</td>
+</tr>
+</tbody>
+</table>
 <h2>参考文献</h2>
 <ol>
 <li>Acemoglu, D., Autor, D., Hazell, J., &amp; Restrepo, P. (2022). Artificial Intelligence and Jobs: Evidence from Online Vacancies. <em>Journal of Labor Economics</em>, 40(S1), S293–S340.</li>
