@@ -15,3 +15,8 @@ __pycache__/
 # 商业数据库 / 内部数据：禁止上传 GitHub（只放内部网盘）
 data/商业数据/
 data/internal/
+
+# 中文期刊原文（知网版权，仅放内部网盘）与 Word 临时文件
+paper/references/*吴非*.pdf
+paper/references/*袁淳*.pdf
+paper/references/*.docx
