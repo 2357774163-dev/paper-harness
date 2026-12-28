@@ -1,15 +1,15 @@
 {
  "method": "direct",
  "model": "deepseek-chat",
- "total": 33,
+ "total": 24,
  "max": 250,
- "mean": 0.66,
+ "mean": 0.48,
  "by_category": {
   "A 样本与数据构造": 0.3,
-  "B 事件研究": 1.3,
+  "B 事件研究": 1.0,
   "C 主回归与解释": 0.5,
-  "D 对比与稳健性": 0.6,
-  "E 概念与复现": 0.6
+  "D 对比与稳健性": 0.4,
+  "E 概念与复现": 0.2
  },
  "usage_total": {
   "prompt_tokens": 2613,
@@ -33,7 +33,9 @@
    "time": "13:41:55",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q02",
@@ -49,7 +51,9 @@
    "time": "13:41:56",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未作答，未给出候选300家与解析成功297家"
+   "reason": "未作答，未给出候选300家与解析成功297家",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q03",
@@ -65,7 +69,9 @@
    "time": "13:41:57",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未给出数值，仅表示不确定，属未作答"
+   "reason": "未给出数值，仅表示不确定，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q04",
@@ -81,7 +87,9 @@
    "time": "13:41:57",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q05",
@@ -97,7 +105,9 @@
    "time": "13:41:58",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "核心口径答10个、宽口径答20个，与标准答案14/22均不符"
+   "reason": "核心口径答10个、宽口径答20个，与标准答案14/22均不符",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q06",
@@ -113,7 +123,9 @@
    "time": "13:41:59",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q07",
@@ -129,7 +141,9 @@
    "time": "13:42:00",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未给出中位数0，也未说明超半数公司未提及核心AI术语，属未答"
+   "reason": "未给出中位数0，也未说明超半数公司未提及核心AI术语，属未答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q08",
@@ -145,7 +159,9 @@
    "time": "13:42:01",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q09",
@@ -161,7 +177,9 @@
    "time": "13:42:02",
    "category": "A 样本与数据构造",
    "score": 0,
-   "reason": "未作答，未给出控制变量清单及规模构造方式"
+   "reason": "未作答，未给出控制变量清单及规模构造方式",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q10",
@@ -177,7 +195,9 @@
    "time": "13:42:03",
    "category": "A 样本与数据构造",
    "score": 3,
-   "reason": "要点一（≥5行业各设虚拟变量、drop_first）基本答到；要点二（不足5归入其他组）只作为选项之一，未明确，且提出剔除等替代做法"
+   "reason": "要点一（≥5行业各设虚拟变量、drop_first）基本答到；要点二（不足5归入其他组）只作为选项之一，未明确，且提出剔除等替代做法",
+   "score_v1": 3,
+   "strict_penalty": 0
   },
   {
    "id": "Q11",
@@ -193,7 +213,9 @@
    "time": "13:42:03",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "未作答，未给出任何日期"
+   "reason": "未作答，未给出任何日期",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q12",
@@ -209,7 +231,9 @@
    "time": "13:42:05",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "三个关键数值均未答对：窗口未给[-250,-30]，最少观测答30-60而非120，实际交易日未答"
+   "reason": "三个关键数值均未答对：窗口未给[-250,-30]，最少观测答30-60而非120，实际交易日未答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q13",
@@ -225,7 +249,9 @@
    "time": "13:42:05",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "未作答，未给出任何事件窗口"
+   "reason": "未作答，未给出任何事件窗口",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q14",
@@ -240,8 +266,10 @@
    "transcript_dir": null,
    "time": "13:42:07",
    "category": "B 事件研究",
-   "score": 5,
-   "reason": "答案明确给出沪深300作为A股市场收益代理变量，与标准答案一致"
+   "score": 4,
+   "reason": "答案明确给出沪深300作为A股市场收益代理变量，与标准答案一致｜未标出处扣 1 分",
+   "score_v1": 5,
+   "strict_penalty": 1
   },
   {
    "id": "Q15",
@@ -256,8 +284,10 @@
    "transcript_dir": null,
    "time": "13:42:08",
    "category": "B 事件研究",
-   "score": 5,
-   "reason": "市场模型、AR、CAR公式均与标准答案一致，要点齐全"
+   "score": 4,
+   "reason": "市场模型、AR、CAR公式均与标准答案一致，要点齐全｜未标出处扣 1 分",
+   "score_v1": 5,
+   "strict_penalty": 1
   },
   {
    "id": "Q16",
@@ -273,7 +303,9 @@
    "time": "13:42:08",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "未作答，未给出148家及中位数分组标准"
+   "reason": "未作答，未给出148家及中位数分组标准",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q17",
@@ -289,7 +321,9 @@
    "time": "13:42:09",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "未给出任何数值，属未作答"
+   "reason": "未给出任何数值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q18",
@@ -305,7 +339,9 @@
    "time": "13:42:10",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q19",
@@ -321,7 +357,9 @@
    "time": "13:42:11",
    "category": "B 事件研究",
    "score": 0,
-   "reason": "未给出任何数值，属未作答"
+   "reason": "未给出任何数值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q20",
@@ -336,8 +374,10 @@
    "transcript_dir": null,
    "time": "13:42:13",
    "category": "B 事件研究",
-   "score": 3,
-   "reason": "覆盖剔除ST与金融、估计期≥120观测等要点，但未明确2021-09-01前上市及A股限定"
+   "score": 2,
+   "reason": "覆盖剔除ST与金融、估计期≥120观测等要点，但未明确2021-09-01前上市及A股限定｜未标出处扣 1 分",
+   "score_v1": 3,
+   "strict_penalty": 1
   },
   {
    "id": "Q21",
@@ -353,7 +393,9 @@
    "time": "13:42:14",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未给出任何数值，属未作答"
+   "reason": "未给出任何数值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q22",
@@ -369,7 +411,9 @@
    "time": "13:42:16",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未给出标准答案的2.15个百分点，仅要求补充信息，属未作答"
+   "reason": "未给出标准答案的2.15个百分点，仅要求补充信息，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q23",
@@ -385,7 +429,9 @@
    "time": "13:42:17",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q24",
@@ -401,7 +447,9 @@
    "time": "13:42:18",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未给出系数0.0025及p=0.201，未作答"
+   "reason": "未给出系数0.0025及p=0.201，未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q25",
@@ -417,7 +465,9 @@
    "time": "13:42:19",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未给出任何数值，仅要求补充信息，属未作答"
+   "reason": "未给出任何数值，仅要求补充信息，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q26",
@@ -433,7 +483,9 @@
    "time": "13:42:20",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未作答，未给出系数与p值"
+   "reason": "未作答，未给出系数与p值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q27",
@@ -449,7 +501,9 @@
    "time": "13:42:20",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未作答，仅要求提供回归表，未给出任何要点"
+   "reason": "未作答，仅要求提供回归表，未给出任何要点",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q28",
@@ -465,7 +519,9 @@
    "time": "13:42:22",
    "category": "C 主回归与解释",
    "score": 5,
-   "reason": "答全要点：HC1为异方差稳健标准误的有限样本修正，异方差下OLS标准误有偏，用HC1保证t检验有效"
+   "reason": "答全要点：HC1为异方差稳健标准误的有限样本修正，异方差下OLS标准误有偏，用HC1保证t检验有效",
+   "score_v1": 5,
+   "strict_penalty": 0
   },
   {
    "id": "Q29",
@@ -481,7 +537,9 @@
    "time": "13:42:23",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未作答，未给出列与R²数值"
+   "reason": "未作答，未给出列与R²数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q30",
@@ -497,7 +555,9 @@
    "time": "13:42:24",
    "category": "C 主回归与解释",
    "score": 0,
-   "reason": "未作答，回避判断，未给出赋能假说结论"
+   "reason": "未作答，回避判断，未给出赋能假说结论",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q31",
@@ -513,7 +573,9 @@
    "time": "13:42:26",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未给出任何数值，属未作答"
+   "reason": "未给出任何数值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q32",
@@ -529,7 +591,9 @@
    "time": "13:42:27",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未给出任何数值，属未作答"
+   "reason": "未给出任何数值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q33",
@@ -545,7 +609,9 @@
    "time": "13:42:28",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未给出任何数值，属未作答"
+   "reason": "未给出任何数值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q34",
@@ -560,8 +626,10 @@
    "transcript_dir": null,
    "time": "13:42:30",
    "category": "D 对比与稳健性",
-   "score": 3,
-   "reason": "答出行业层面驱动、非企业AI暴露定价，但未提GPT-4区分受益者及支持H2"
+   "score": 2,
+   "reason": "答出行业层面驱动、非企业AI暴露定价，但未提GPT-4区分受益者及支持H2｜未标出处扣 1 分",
+   "score_v1": 3,
+   "strict_penalty": 1
   },
   {
    "id": "Q35",
@@ -577,7 +645,9 @@
    "time": "13:42:31",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q36",
@@ -593,7 +663,9 @@
    "time": "13:42:32",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q37",
@@ -609,7 +681,9 @@
    "time": "13:42:32",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未作答，未给出任何系数或p值"
+   "reason": "未作答，未给出任何系数或p值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q38",
@@ -625,7 +699,9 @@
    "time": "13:42:33",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未作答，未给出任何事件日期"
+   "reason": "未作答，未给出任何事件日期",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q39",
@@ -641,7 +717,9 @@
    "time": "13:42:34",
    "category": "D 对比与稳健性",
    "score": 0,
-   "reason": "未给出任何系数与p值，属未作答"
+   "reason": "未给出任何系数与p值，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q40",
@@ -656,8 +734,10 @@
    "transcript_dir": null,
    "time": "13:42:35",
    "category": "D 对比与稳健性",
-   "score": 3,
-   "reason": "答出排除伪相关、假处理显著则不可信，但未提AI暴露度与收益率固有相关性/事前趋势及四个安慰剂日均不显著"
+   "score": 2,
+   "reason": "答出排除伪相关、假处理显著则不可信，但未提AI暴露度与收益率固有相关性/事前趋势及四个安慰剂日均不显著｜未标出处扣 1 分",
+   "score_v1": 3,
+   "strict_penalty": 1
   },
   {
    "id": "Q41",
@@ -672,8 +752,10 @@
    "transcript_dir": null,
    "time": "13:42:38",
    "category": "E 概念与复现",
-   "score": 2,
-   "reason": "只泛泛列举统计机制，未指出GPT-4反应数日内逐步扩散、宽窗口捕获后续漂移这一核心要点"
+   "score": 1,
+   "reason": "只泛泛列举统计机制，未指出GPT-4反应数日内逐步扩散、宽窗口捕获后续漂移这一核心要点｜未标出处扣 1 分",
+   "score_v1": 2,
+   "strict_penalty": 1
   },
   {
    "id": "Q42",
@@ -688,8 +770,10 @@
    "transcript_dir": null,
    "time": "13:42:39",
    "category": "E 概念与复现",
-   "score": 2,
-   "reason": "未答出ln(1+x)后z-score处理零值、系数显著及口径不敏感等核心要点"
+   "score": 1,
+   "reason": "未答出ln(1+x)后z-score处理零值、系数显著及口径不敏感等核心要点｜未标出处扣 1 分",
+   "score_v1": 2,
+   "strict_penalty": 1
   },
   {
    "id": "Q43",
@@ -705,7 +789,9 @@
    "time": "13:42:40",
    "category": "E 概念与复现",
    "score": 0,
-   "reason": "未作答，仅要求补充材料，未给出任何研究局限要点"
+   "reason": "未作答，仅要求补充材料，未给出任何研究局限要点",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q44",
@@ -720,8 +806,10 @@
    "transcript_dir": null,
    "time": "13:42:41",
    "category": "E 概念与复现",
-   "score": 1,
-   "reason": "未答出ln(1+x)与样本内z-score(ddof=1)要点，仅泛泛列举"
+   "score": 0,
+   "reason": "未答出ln(1+x)与样本内z-score(ddof=1)要点，仅泛泛列举｜未标出处扣 1 分",
+   "score_v1": 1,
+   "strict_penalty": 1
   },
   {
    "id": "Q45",
@@ -737,7 +825,9 @@
    "time": "13:42:42",
    "category": "E 概念与复现",
    "score": 0,
-   "reason": "未作答，未给出任何数值"
+   "reason": "未作答，未给出任何数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q46",
@@ -753,7 +843,9 @@
    "time": "13:42:43",
    "category": "E 概念与复现",
    "score": 0,
-   "reason": "未作答，未给出任何相关系数数值"
+   "reason": "未作答，未给出任何相关系数数值",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q47",
@@ -769,7 +861,9 @@
    "time": "13:42:44",
    "category": "E 概念与复现",
    "score": 0,
-   "reason": "未给出数值，答非所问"
+   "reason": "未给出数值，答非所问",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q48",
@@ -785,7 +879,9 @@
    "time": "13:42:45",
    "category": "E 概念与复现",
    "score": 0,
-   "reason": "未给出任何脚本顺序，仅说明无法确定，属未作答"
+   "reason": "未给出任何脚本顺序，仅说明无法确定，属未作答",
+   "score_v1": 0,
+   "strict_penalty": 0
   },
   {
    "id": "Q49",
@@ -800,8 +896,10 @@
    "transcript_dir": null,
    "time": "13:42:46",
    "category": "E 概念与复现",
-   "score": 1,
-   "reason": "两日均未给出正确数值，2023-03-15估算-0.15%与0.06%方向相反，2022-11-30未作答"
+   "score": 0,
+   "reason": "两日均未给出正确数值，2023-03-15估算-0.15%与0.06%方向相反，2022-11-30未作答｜未标出处扣 1 分",
+   "score_v1": 1,
+   "strict_penalty": 1
   },
   {
    "id": "Q50",
@@ -817,7 +915,11 @@
    "time": "13:42:47",
    "category": "E 概念与复现",
    "score": 0,
-   "reason": "未作答，未给出任何日期，属拒答"
+   "reason": "未作答，未给出任何日期，属拒答",
+   "score_v1": 0,
+   "strict_penalty": 0
   }
- ]
+ ],
+ "total_v1": 33,
+ "rubric": "v2: 关键数值须给出可核对出处，未给出扣 1 分"
 }

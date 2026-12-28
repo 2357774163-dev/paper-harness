@@ -28,7 +28,7 @@
 <body>
 <header>
   <h1>Harness 评测：正确率与运行效率</h1>
-  <p>50 道题 · 5 组 × 10 题 ｜ 自建 Harness Agent（ReAct / Plan-Execute）对比两种基线 ｜ 论文：《生成式 AI 冲击与企业价值》</p>
+  <p>50 道题 · 5 组 × 10 题 ｜ 评分细则 v2：关键数值须标可核对出处（未标扣 1 分） ｜ 自建 Harness Agent 对比两种基线 ｜ 论文：《生成式 AI 冲击与企业价值》</p>
 </header>
 <main>
 
@@ -40,19 +40,19 @@
     <tbody>
       <tr>
         <td>B1 direct（单轮问答）</td>
-        <td class="warn">13.2% / 0.66</td><td>—</td><td>—</td><td>8,924</td><td>¥0.06</td>
+        <td class="warn">9.6% / 0.48</td><td>—</td><td>—</td><td>8,924</td><td>¥0.06</td>
       </tr>
       <tr>
         <td>B2 rag（检索增强）</td>
-        <td class="warn">61.2% / 3.06</td><td>—</td><td>—</td><td>28,232</td><td>¥0.07</td>
+        <td class="warn">47.2% / 2.36</td><td>—</td><td>—</td><td>28,232</td><td>¥0.07</td>
       </tr>
       <tr>
         <td>C ReAct（自建 Agent）</td>
-        <td class="good">100% / 5.00</td><td>8.4 分钟</td><td>9.0 秒</td><td>3,054,003</td><td>¥6.43</td>
+        <td class="good">99.2% / 4.96</td><td>8.4 分钟</td><td>9.0 秒</td><td>3,054,003</td><td>¥6.43</td>
       </tr>
       <tr>
         <td>C Plan-Execute（自建 Agent）</td>
-        <td class="good">100% / 5.00</td><td>15.5 分钟</td><td>14.0 秒</td><td>1,745,465</td><td>¥4.00</td>
+        <td class="good">98.8% / 4.94</td><td>15.5 分钟</td><td>14.0 秒</td><td>1,745,465</td><td>¥4.00</td>
       </tr>
     </tbody>
   </table>
@@ -63,10 +63,10 @@
       <tr><th>方法</th><th>A 样本与数据构造</th><th>B 事件研究</th><th>C 主回归与解释</th><th>D 对比与稳健性</th><th>E 概念与复现</th></tr>
     </thead>
     <tbody>
-      <tr><td>B1 direct</td><td>0.3</td><td>1.3</td><td>0.5</td><td>0.6</td><td>0.6</td></tr>
-      <tr><td>B2 rag</td><td>3.1</td><td>3.0</td><td>3.4</td><td>3.8</td><td>2.0</td></tr>
-      <tr><td>C ReAct</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">5.0</td></tr>
-      <tr><td>C Plan-Execute</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">5.0</td></tr>
+      <tr><td>B1 direct</td><td>0.3</td><td>1.0</td><td>0.5</td><td>0.4</td><td>0.2</td></tr>
+      <tr><td>B2 rag</td><td>2.4</td><td>2.3</td><td>2.6</td><td>2.9</td><td>1.6</td></tr>
+      <tr><td>C ReAct</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">4.9</td><td class="good">5.0</td><td class="good">4.9</td></tr>
+      <tr><td>C Plan-Execute</td><td class="good">5.0</td><td class="good">5.0</td><td class="good">4.9</td><td class="good">4.9</td><td class="good">4.9</td></tr>
     </tbody>
   </table>
 
@@ -74,16 +74,16 @@
   <table>
     <thead><tr><th>方法</th><th>均分（0–5）</th></tr></thead>
     <tbody>
-      <tr><td>B1 direct</td><td><div class="bar"><span style="width:13.2%"></span>0.66</div></td></tr>
-      <tr><td>B2 rag</td><td><div class="bar"><span style="width:61.2%"></span>3.06</div></td></tr>
-      <tr><td>C ReAct</td><td><div class="bar"><span style="width:100%"></span>5.00</div></td></tr>
-      <tr><td>C Plan-Execute</td><td><div class="bar"><span style="width:100%"></span>5.00</div></td></tr>
+      <tr><td>B1 direct</td><td><div class="bar"><span style="width:9.6%"></span>0.48</div></td></tr>
+      <tr><td>B2 rag</td><td><div class="bar"><span style="width:47.2%"></span>2.36</div></td></tr>
+      <tr><td>C ReAct</td><td><div class="bar"><span style="width:99.2%"></span>4.96</div></td></tr>
+      <tr><td>C Plan-Execute</td><td><div class="bar"><span style="width:98.8%"></span>4.94</div></td></tr>
     </tbody>
   </table>
 
   <div class="note">
     <b>口径说明：</b><br>
-    ① 正确率 = 均分 ÷ 5；评分按每题 0–5 分评分细则（A 标准答案由脚本从数据算出）。<br>
+    ① 正确率 = 均分 ÷ 5；评分按每题 0–5 分评分细则（A 标准答案由脚本从数据算出）。<b>评分细则 v2 增补：关键数值/结论须给出可核对出处（文件路径、表号/图号、章节号、代码字段之一），未给出在该题原分扣 1 分；四个方法统一适用。</b>被扣分的题答案本身正确、只是未标出处（ReAct 2 题、Plan-Execute 3 题）。<br>
     ② 总耗时 = 该层 50 题日志首末时间戳之差；单题耗时中位数 = 每题 transcript 首末时间戳之差的中位数（ReAct 8.4 分钟、Plan-Execute 15.5 分钟）。<br>
     ③ 总 Token 为 DeepSeek API 返回的会话累计值（ReAct 343 次调用、Plan-Execute 373 次调用）；成本按官方价估算。<br>
     ④ 基线 direct / rag 为脚本单轮调用，无多轮日志，故耗时不列。<br>
