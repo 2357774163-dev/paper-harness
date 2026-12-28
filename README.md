@@ -71,7 +71,7 @@ python3 -m venv .venv
 | B1 direct（单轮问答） | 33/250 | 0.66 | 8,924 | 0.056 | 无工具无检索，几乎全靠猜 |
 | B2 rag（检索增强） | 153/250 | 3.06 | 28,232 | 0.074 | 只能回答论文文本中出现的数字 |
 | C react（自建 Agent） | 250/250 | 5.00 | 3,054,003 | 6.43 | 用工具查数据/跑代码，逐题核对 |
-| C plan_execute（自建 Agent） | 250/250 | 5.00 | 2,717,992 | 6.18 | 规划-执行-汇总，逐题核对 |
+| C plan_execute（自建 Agent） | 250/250 | 5.00 | 1,745,465 | 4.00 | 规划-执行-汇总，逐题核对 |
 
 - 逐题答案与评分：`agent/questions/results/{method}.json` 与 `{method}_scored.json`（每题含分数与理由）；汇总：`agent/questions/results/score_summary.md`。
 - 设计说明（加分项）：[`agent/questions/设计说明.md`](agent/questions/设计说明.md)（题目逻辑、考查能力、各方法失分原因、成本对照）。
